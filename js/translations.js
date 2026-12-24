@@ -96,7 +96,7 @@ const translations = {
 
     // about.html — §2 "Who am I?"
     whoamiHeading: "Who am I?",
-    whoamiBio1: "I'm an IEL student at the University of Tulsa, studying mechanical engineering and Spanish, and minoring in math and economics.  I'm also learning more about modern statistics and data analytics. I'm very interested in how better engineering can improve people's quality of life, and how public policy can help support that. My current plan is an engineering career right out of school, and to work on the policy side later on.",
+    whoamiBio1: "I'm an IEL student at the University of Tulsa, studying mechanical engineering and Spanish, and dabbling in math and economics. I'm also learning more about modern statistics and data analytics. I'm very interested in how better engineering can improve people's quality of life, and how public policy can help support that. My current plan is an engineering career right out of school, and to work on the policy side later on.",
     whoamiBio2: "I grew up in College Station, Texas, learning Spanish in a dual-language program and, most Sundays, having lunch with the international students my family hosted. Between those conversations and competing in geography in high school, I spent a lot of time learning about other countries, the world, and what problems other people and places face, and that's a big part of why I care about peace and good governance.",
     whoamiBio3: "Next, I'm looking for internships, hopefully in the Spanish-speaking world, and planning my year abroad (2027-28). Right now I'm deciding between the Universidad de Cantabria in Spain, the Universidad del Norte in Colombia, and UASLP in Mexico.",
     cvBtn: "Download Full CV",
@@ -111,7 +111,7 @@ const translations = {
     // about.html — §5 Statement on AI
     aiHeading: "Statement on AI",
     // Plain text — "Zohaib Sheikh" becomes a chip via js/chips.js, never HTML here.
-    aiPara1: "This website was inspired by Zohaib Sheikh, who I had the great pleasure of working together with at Baker Hughes in Claremore the summer of 2026. I have used Claude heavily to help develop and flesh out this website. Nearly all of the code, HTML and otherwise, has been written by AI. Claude has also assisted in grammar-checking and reorganizing content as I have populated this site with my projects and experiences.",
+    aiPara1: "This website was inspired by Zohaib Sheikh, whom I had the great pleasure of working with at Baker Hughes in Claremore the summer of 2026. I have used Claude heavily to help develop and flesh out this website. Nearly all of the code, HTML and otherwise, has been written by AI. Claude has also assisted in grammar-checking and reorganizing content as I have populated this site with my projects and experiences.",
 
     // about.html — §6 Viewing settings + Interesting sites (sites hidden for the fair)
     settingsHeading: "Viewing settings",
@@ -128,7 +128,7 @@ const translations = {
     // {org} are substituted from that entry by js/experience.js.
     expHeroStatus: "Currently a Mechanical Engineering and Spanish IEL student at the University of Tulsa — seeking summer 2027 internships in engineering and Spanish.",
     expHeroStatusCurrent: "Currently {role} at {org}.",
-    expHeroPara: "This past summer I worked at Baker Hughes, doing some mechanical engineering and some process automation. Now I'm looking for a summer 2027 internship where I can get more hands-on experience.",
+    expHeroPara: "In summer 2026, I worked at Baker Hughes, doing some mechanical engineering and some process automation. Now I'm looking for a summer 2027 internship where I can get more hands-on experience.",
     // Hero tiles (experience.html): three captioned photos beside the text panel.
     expHeroTile1Cap: "3D scanner automation · Baker Hughes",
     expHeroTile1Alt: "A 3D-printed fixture on the 3D scanner's turntable",
@@ -147,7 +147,7 @@ const translations = {
     expBakerHughesRole: "Engineering Intern, ALS R&D",
     expBakerHughesOrg: "Baker Hughes, Claremore OK",
     expBakerHughesOrgShort: "Baker Hughes",
-    expBakerHughesBullet1: "Co-built Velora, a Python app that turns dyno test data into finished reports, cutting 8–40 hour reports by 80%+ (an estimated $200k a year).",
+    expBakerHughesBullet1: "Co-built Velora, a Python app, with Zohaib Sheikh; it turns dyno test data into finished reports, cutting 8–40 hour reports by 80%+ (an estimated $200k a year).",
     expBakerHughesBullet2: "Automated a KEYENCE 3D optical scanner with AutoScan, a Python app that runs scan batches unattended, saving about 10 hours of operator time per batch.",
     expBakerHughesBullet3: "Spun off G-View, a standalone data-review app, and a no-code automation builder, G-RPA, from those two projects.",
     expBakerHughesBullet4: "Wrote user and technical guides for each app with AI assistance, cutting documentation time from weeks to days; presented my GitHub Copilot workflow to the R&D team and was asked to write a white paper on it.",
@@ -165,7 +165,7 @@ const translations = {
     expSchultzRole: "Grader & Data Analyst",
     expSchultzOrg: "Dr. Joshua Schultz, University of Tulsa",
     expSchultzOrgShort: "Dr. Joshua Schultz",
-    expSchultzBullet1: "Grade homework for Intro to Dynamics and give Dr. Schultz quick charts and summary statistics for each assignment.",
+    expSchultzBullet1: "Graded homework for Intro to Dynamics and gave Dr. Schultz quick charts and summary statistics for each assignment.",
     expSchultzBullet2: "Built a Python app that merges each student's scans, PDFs, Word files, and code into one PDF per student for grading on an iPad.",
 
     expTurcRole: "Undergraduate Research Assistant, TURC",
@@ -359,7 +359,7 @@ const translations = {
 
     // Footer
     footerContact: "gao9819@utulsa.edu",
-    footerCopyright: "© 2026 Gideon A. Ong",
+    footerCopyright: "© Gideon A. Ong",
   },
 
   es: {
@@ -432,7 +432,7 @@ const translations = {
 
     // about.html — §2 "¿Quién soy?"
     whoamiHeading: "¿Quién soy?",
-    whoamiBio1: "Soy estudiante del programa IEL en la Universidad de Tulsa: estudio ingeniería mecánica y español, con especializaciones menores en matemáticas y economía. También estoy aprendiendo más sobre estadística moderna y análisis de datos. Me interesa mucho cómo una mejor ingeniería puede mejorar la calidad de vida de las personas, y cómo las políticas públicas pueden ayudar a lograrlo. Por ahora, mi plan es trabajar en ingeniería al terminar la carrera y, más adelante, involucrarme en políticas públicas.",
+    whoamiBio1: "Soy estudiante del programa IEL en la Universidad de Tulsa: estudio ingeniería mecánica y español, y exploro un poco las matemáticas y la economía. También estoy aprendiendo más sobre estadística moderna y análisis de datos. Me interesa mucho cómo una mejor ingeniería puede mejorar la calidad de vida de las personas, y cómo las políticas públicas pueden ayudar a lograrlo. Por ahora, mi plan es trabajar en ingeniería al terminar la carrera y, más adelante, involucrarme en políticas públicas.",
     whoamiBio2: "Crecí en College Station, Texas, aprendiendo español en un programa de lenguaje dual y, casi todos los domingos, almorzando con los estudiantes internacionales que recibía mi familia. Entre esas conversaciones y los concursos de geografía en la secundaria, pasé mucho tiempo aprendiendo sobre otros países, el mundo y los problemas que enfrentan otras personas y lugares, y en buena parte por eso me importan la paz y el buen gobierno.",
     whoamiBio3: "Ahora estoy buscando pasantías, ojalá en el mundo hispanohablante, y planeando mi año en el extranjero (2027-28). Todavía estoy decidiendo entre la Universidad de Cantabria en España, la Universidad del Norte en Colombia y la UASLP en México.",
     cvBtn: "Descargar CV Completo",
@@ -446,7 +446,7 @@ const translations = {
 
     // about.html — §5 Declaración sobre la IA
     aiHeading: "Declaración sobre la IA",
-    aiPara1: "Este sitio web fue inspirado por Zohaib Sheikh, con quien tuve el gran placer de trabajar juntos en Baker Hughes en Claremore el verano de 2026. He usado Claude ampliamente para desarrollar y dar cuerpo a este sitio web; casi todo el código fue escrito por IA. Claude también me asistió en corregir mi gramática y mis traducciones, y en reorganizar mis experiencias y proyectos mientras los iba añadiendo a este sitio.",
+    aiPara1: "Este sitio web fue inspirado por Zohaib Sheikh, con quien tuve el gran placer de trabajar en Baker Hughes en Claremore el verano de 2026. He usado Claude ampliamente para desarrollar y dar cuerpo a este sitio web; casi todo el código fue escrito por IA. Claude también me asistió en corregir mi gramática y mis traducciones, y en reorganizar mis experiencias y proyectos mientras los iba añadiendo a este sitio.",
 
     // about.html — §6 Preferencias de visualización + Sitios interesantes
     settingsHeading: "Preferencias de visualización",
@@ -460,7 +460,7 @@ const translations = {
     // Same key pair as EN — see the comment in the en block above.
     expHeroStatus: "Actualmente estudiante de Ingeniería Mecánica y Español del programa IEL en la Universidad de Tulsa, en busca de pasantías de ingeniería y español para el verano de 2027.",
     expHeroStatusCurrent: "Actualmente trabajo como {role} en {org}.",
-    expHeroPara: "El verano pasado trabajé en Baker Hughes, haciendo algo de ingeniería mecánica y algo de automatización de procesos. Ahora busco una pasantía para el verano de 2027 donde pueda ganar más experiencia práctica.",
+    expHeroPara: "En el verano de 2026 trabajé en Baker Hughes, haciendo algo de ingeniería mecánica y algo de automatización de procesos. Ahora busco una pasantía para el verano de 2027 donde pueda ganar más experiencia práctica.",
     expHeroTile1Cap: "Automatización de un escáner 3D · Baker Hughes",
     expHeroTile1Alt: "Un soporte impreso en 3D sobre la plataforma giratoria del escáner 3D",
     expHeroTile2Cap: "Maquinando el pasador de la válvula · taller de TU",
@@ -476,7 +476,7 @@ const translations = {
     expBakerHughesRole: "Pasante de Ingeniería, I+D de ALS",
     expBakerHughesOrg: "Baker Hughes, Claremore OK",
     expBakerHughesOrgShort: "Baker Hughes",
-    expBakerHughesBullet1: "Desarrollé, junto con un compañero, Velora: una aplicación en Python que convierte datos de pruebas de dinamómetro en reportes terminados y reduce en más del 80% el tiempo de reportes que antes tomaban de 8 a 40 horas (un ahorro estimado de $200 mil al año).",
+    expBakerHughesBullet1: "Desarrollé Velora, una aplicación en Python, junto con Zohaib Sheikh; convierte datos de pruebas de dinamómetro en reportes terminados y reduce en más del 80% el tiempo de reportes que antes tomaban de 8 a 40 horas (un ahorro estimado de $200 mil al año).",
     expBakerHughesBullet2: "Automaticé un escáner óptico 3D KEYENCE con AutoScan, una aplicación en Python que ejecuta lotes de escaneo sin supervisión y ahorra unas 10 horas de trabajo de operador por lote.",
     expBakerHughesBullet3: "A partir de esos dos proyectos, desarrollé G-View, una aplicación independiente para revisar datos, y G-RPA, una herramienta para crear automatizaciones sin programar.",
     expBakerHughesBullet4: "Redacté guías técnicas y de usuario para cada aplicación con ayuda de IA, lo que redujo el tiempo de documentación de semanas a días; presenté mi flujo de trabajo con GitHub Copilot al equipo de I+D y me pidieron escribir un documento técnico al respecto.",
@@ -494,7 +494,7 @@ const translations = {
     expSchultzRole: "Calificador y Analista de Datos",
     expSchultzOrg: "Dr. Joshua Schultz, Universidad de Tulsa",
     expSchultzOrgShort: "Dr. Joshua Schultz",
-    expSchultzBullet1: "Califico las tareas de Introducción a la Dinámica y le entrego al Dr. Schultz gráficas rápidas y estadísticas resumidas de cada tarea.",
+    expSchultzBullet1: "Califiqué las tareas de Introducción a la Dinámica y le entregué al Dr. Schultz gráficas rápidas y estadísticas resumidas de cada tarea.",
     expSchultzBullet2: "Desarrollé una aplicación en Python que une los escaneos, PDF, archivos de Word y código de cada estudiante en un solo PDF por estudiante, para calificar en iPad.",
 
     expTurcRole: "Asistente de Investigación de Licenciatura, TURC",
@@ -685,6 +685,6 @@ const translations = {
 
     // Footer
     footerContact: "gao9819@utulsa.edu",
-    footerCopyright: "© 2026 Gideon A. Ong",
+    footerCopyright: "© Gideon A. Ong",
   },
 };

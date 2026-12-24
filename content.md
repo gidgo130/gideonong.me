@@ -82,7 +82,7 @@ ES resume button: "Descargar Currículum"
 > exception to CLAUDE.md's compact-element rule — see the note there. Do not shorten it.
 
 Footer contact: gao9819@utulsa.edu   [key: footerContact]
-Footer copyright: "© 2026 Gideon A. Ong"   [key: footerCopyright]
+Footer copyright: "© Gideon A. Ong"   [key: footerCopyright]
 
 ### Document links (resume / CV / transcript)
 
@@ -290,7 +290,7 @@ visible      true | false  (false also makes the role an invalid link target for
 |---|---|---|---|---|---|---|
 | `baker-hughes` | Baker Hughes — Engineering Intern, ALS R&D | `expBakerHughes` | summer 2026 | 2026-06 | true | null |
 | `machine-shop` | McElroy Prototyping Lab — Machine Shop Technician | `expMachineShop` | spring 2026 – present | 2026-02 | true | **"current"** |
-| `schultz-grader` | Dr. Joshua Schultz — Grader & Data Analyst | `expSchultz` | spring 2026 | 2026-01 | true | null |
+| `schultz-grader` | Dr. Joshua Schultz — Grader & Data Analyst | `expSchultz` | spring 2026 – fall 2026 | 2026-01 | true | null |
 | `turc` | TURC / TMTC (Edmonds) — role TBD | `expTurc` | summer 2025 (placeholder) | 2025-08 (placeholder) | **false** | null |
 
 All four visible entries are fully written in EN and ES: roles, orgs (with location:

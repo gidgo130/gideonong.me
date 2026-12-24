@@ -135,6 +135,11 @@ class Checker:
             return
         ref = to if isinstance(to, dict) else dates.get("from")
         y, m = int(sort_date[:4]), int(sort_date[5:7])
+        # A finished role may also sort by its start date (same rule as js/data-helpers.js).
+        start = dates["from"]
+        if ref is not start and start["year"] == y and start.get("month", m) == m \
+                and ("season" not in start or m in SEASON_MONTHS[start["season"]]):
+            return
         if ref.get("year") != y:
             self.err(owner, "sortDate", f"sortDate {sort_date} does not match the dates year {ref.get('year')}")
         elif "month" in ref and ref["month"] != m:

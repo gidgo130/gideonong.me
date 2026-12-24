@@ -895,6 +895,11 @@ rest lives. One home per rule; don't restate a manual's content here.
   (learning/marginalia/codetip.js + a <template> per chip). Run every snippet before it goes up;
   if a language can't run in the session, stop and ask Gideon to run it.
 
+## Chat records
+Claude Code sessions in this repo are saved by the user-wide chat-records dispatcher (`%USERPROFILE%\.claude\chat-records\`,
+registry row `copy`) into the gitignored `private/chats/claude-code/` as `<date>_<session>.jsonl` plus
+`<date>_<session>.subagents.zip`. Never commit, link, publish or quote them at length (Gideon's global rule, 2026-12-18).
+
 ## What NOT to do
 (Main site. /learning follows its own rules in the section above.)
 - Do not make navbar anything other than white (#FFFFFF) in light mode

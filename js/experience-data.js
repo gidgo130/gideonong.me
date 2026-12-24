@@ -125,8 +125,8 @@ const experienceData = [
     roleKey: "expSchultzRole",
     orgKey: "expSchultzOrg",
     orgShortKey: "expSchultzOrgShort",
-    dates: { from: { season: "spring", year: 2026 }, to: "present" },
-    sortDate: "2026-01",
+    dates: { from: { season: "spring", year: 2026 }, to: { season: "fall", year: 2026 } },
+    sortDate: "2026-01", // start date, so the band stays below Baker Hughes and the shop
     bulletKeys: [
       "expSchultzBullet1",
       "expSchultzBullet2"

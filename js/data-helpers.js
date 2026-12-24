@@ -497,9 +497,9 @@
       return ok;
     }
 
-    // dates shape, then sortDate consistency: the reference point is `to` when
-    // it is a point (sort by when it finished), else `from`. Year must match;
-    // a month must match exactly; a season must contain the sortDate month.
+    // dates shape, then sortDate consistency: sortDate must fit `to` when it is a
+    // point (sort by when it finished) or `from` (sort by when it started). Year
+    // must match; a month must match exactly; a season must contain the month.
     function checkDates(owner, dates, sortDate) {
       if (!dates || typeof dates !== "object") { warn(owner + ": dates must be { from, to? } — literal strings are no longer supported"); return; }
       var fromOk = checkPoint(owner, "dates.from", dates.from);
@@ -508,6 +508,9 @@
       if (!fromOk || !toOk || !SORT_DATE.test(sortDate || "")) return;
       var ref = (dates.to && typeof dates.to === "object") ? dates.to : dates.from;
       var y = parseInt(sortDate.slice(0, 4), 10), m = parseInt(sortDate.slice(5, 7), 10);
+      var from = dates.from;
+      if (ref !== from && from.year === y && (from.month === undefined || from.month === m) &&
+          (from.season === undefined || SEASON_MONTHS[from.season].indexOf(m) !== -1)) return;
       if (ref.year !== y) warn(owner + ": sortDate " + sortDate + " does not match the dates year " + ref.year);
       else if (ref.month !== undefined && ref.month !== m) warn(owner + ": sortDate " + sortDate + " does not match dates month " + ref.month);
       else if (ref.season !== undefined && SEASON_MONTHS[ref.season] && SEASON_MONTHS[ref.season].indexOf(m) === -1) warn(owner + ": sortDate " + sortDate + " is outside " + ref.season);

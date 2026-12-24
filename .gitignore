@@ -22,3 +22,6 @@ scripts/analytics/*
 goatcounter*.csv
 goatcounter*.csv.gz
 .ipynb_checkpoints/
+
+# Private Claude Code chat records (copied by the chat-records dispatcher; never commit or deploy)
+/private/
