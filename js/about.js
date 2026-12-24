@@ -22,7 +22,8 @@
      §1 → §2 — portrait travel + resume→CV/Transcript starburst morph
      Scroll-driven, radial-fan version. The constants below came from the
      live tuner (starburst_tuner.html); tweak them here to re-tune.
-     Desktop only; on mobile the buttons show statically (see style.css).
+     768px and wider. On phones nothing moves (2026-12-24): the portrait and all the
+     buttons sit in the normal page flow between the name and "Who am I?" (style.css).
      ------------------------------------------------------------------------ */
   (function () {
     var intro = document.getElementById('about-intro');
@@ -68,9 +69,7 @@
     var FILL_W      = 42;     // width (px) below which the shape fills to solid
     var HIT_PAD     = 8;      // invisible click padding around the shape (px) — hit stroke = 2 × this
     // Portrait travel speed. <1 = portrait travels DOWN faster than the page; lower = faster.
-    // Two values: desktop/iPad (>=768px) and phone (<768px) can be tuned independently.
-    var TRAVEL_SPAN_DESKTOP = 0.7;   // computer + iPad
-    var TRAVEL_SPAN_MOBILE  = 4.5;   // phone (<768px) — change this alone to retune the phone
+    var TRAVEL_SPAN = 0.7;
 
     var mql = window.matchMedia('(max-width: 767px)');
 
@@ -109,6 +108,7 @@
 
     var btnW = 200, btnH = 46, gap = 16, boxH = 112;
     function measure() {
+      if (mql.matches) return;
       btnW = resumeBtn.offsetWidth || btnW;
       btnH = resumeBtn.offsetHeight || btnH;
       gap = parseFloat(getComputedStyle(buttons).getPropertyValue('--btn-gap')) || gap;
@@ -230,33 +230,25 @@
       svg.style.opacity = '1';
     }
 
+    // Phones: drop everything the travel and the morph set inline, so style.css rules.
+    function settle() {
+      photoCol.style.transform = '';
+      buttons.style.height = '';
+      [resumeBtn, group].forEach(function (el) { el.style.opacity = ''; el.style.pointerEvents = ''; });
+      rest();
+    }
+
     function frame() {
+      if (mql.matches) { settle(); return; }
       var scy = window.scrollY || window.pageYOffset;
       var introTop = intro.getBoundingClientRect().top + scy;
-      var vh = window.innerHeight;
       var colH = photoCol.offsetHeight;
-      var restC, finalC, p;
-      if (mql.matches) {
-        // MOBILE: single column. The portrait travels down the (tall) header and
-        // comes to rest CLEARLY INSIDE "Who am I?" (§2), morphing the buttons on the way.
-        var s1Hm = s1.offsetHeight;
-        var ids = s1.querySelector('.about-identifiers');
-        var nameBottom = ids ? (ids.getBoundingClientRect().bottom + scy - introTop) : (0.18 * vh);
-        var landInset = 0.05 * vh;                               // gap below §2's top edge
-        restC  = introTop + nameBottom + 0.05 * vh + colH / 2;   // just below the name
-        finalC = introTop + s1Hm + landInset + colH / 2;         // inside "Who am I?"
-        p = clamp01((scy - introTop) / Math.max(1, (s1Hm - vh) * TRAVEL_SPAN_MOBILE));
-        // Push the "Who am I?" text down so it clears where the portrait lands.
-        var pad = Math.round(landInset + colH + 28);
-        if (s2._padFor !== colH) { s2.style.paddingTop = pad + 'px'; s2._padFor = colH; }
-      } else {
-        // DESKTOP: portrait rides the right column from header-centre to who-am-i-centre.
-        var s1H = s1.offsetHeight, s2H = s2.offsetHeight;
-        restC  = introTop + s1H / 2;
-        finalC = introTop + s1H + s2H / 2;
-        p = clamp01((scy - introTop) / Math.max(1, (s1H * TRAVEL_SPAN_DESKTOP)));
-        if (s2.style.paddingTop) { s2.style.paddingTop = ''; s2._padFor = null; }  // clear mobile override
-      }
+      // The portrait rides the right column from header-centre to who-am-i-centre. On a short
+      // window the column is taller than the header: start 16px below the navbar, not under it.
+      var s1H = s1.offsetHeight, s2H = s2.offsetHeight;
+      var restC  = introTop + Math.max(s1H / 2, 16 + colH / 2);
+      var finalC = Math.max(restC, introTop + s1H + s2H / 2);
+      var p = clamp01((scy - introTop) / Math.max(1, (s1H * TRAVEL_SPAN)));
       var baseC = introTop + colH / 2;
       photoCol.style.transform = 'translateY(' + (lerp(restC, finalC, p) - baseC) + 'px)';
       updateMorph(ball(clamp01((p - DEAD) / (1 - 2 * DEAD))));

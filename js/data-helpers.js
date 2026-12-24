@@ -6,7 +6,7 @@
 //
 // Load order on every page that uses it:
 //   translations.js → chips.js → main.js → tags-data.js → experience-data.js →
-//   projects-data.js → data-helpers.js → <page script>
+//   projects-data.js → images-data.js → data-helpers.js → <page script>
 //
 // Everything is exposed on window.siteData. Nothing here touches the DOM at
 // load time — the page scripts decide what to render and when.
@@ -243,12 +243,56 @@
     return link;
   }
 
-  function buildImage(entry, className) {
+  /* ---- Responsive pictures (2026-12-24) -------------------------------------
+     setImage(img, src, slots, eager) points an <img> at a picture and, when
+     js/images-data.js lists smaller WebP copies (scripts/make-image-sizes.py),
+     adds srcset + sizes so the browser downloads only the width it needs.
+     Unlisted pictures use the original. `slots` describes how wide the picture
+     is drawn: [{ max: <viewport px>, width: <CSS length>, ratio: <w / h> }], the
+     last one without `max`. ratio is the box's shape: with object-fit: cover, a
+     picture wider than its box is drawn wider than the box, so it needs more
+     pixels. eager = load right away; everything else waits until it's near. */
+  var IMAGES = typeof IMAGE_SIZES !== "undefined" ? IMAGE_SIZES : {};
+  var PHONE = "calc(100vw - 32px)";
+  var SLOTS = {
+    stacked: [{ max: 767, width: PHONE, ratio: 16 / 9 }, { max: 1070, width: "92vw", ratio: 16 / 9 },
+              { max: 1439, width: "1000px", ratio: 16 / 9 }, { width: "1120px", ratio: 16 / 9 }],
+    side:    [{ max: 767, width: PHONE, ratio: 16 / 9 }, { max: 1070, width: "48vw", ratio: 16 / 9 },
+              { width: "580px", ratio: 16 / 9 }],
+    thumb:   [{ max: 767, width: "104px", ratio: 4 / 3 }, { width: "180px", ratio: 4 / 3 }],
+    band:    [{ max: 767, width: PHONE, ratio: 4 / 3 }, { max: 1070, width: "37vw", ratio: 4 / 3 },
+              { width: "450px", ratio: 4 / 3 }],
+    pageHero:  [{ max: 767, width: PHONE, ratio: 16 / 9 }, { width: "740px", ratio: 16 / 9 }],
+    pagePhoto: [{ max: 767, width: PHONE, ratio: 4 / 3 }, { width: "360px", ratio: 4 / 3 }],
+    lightbox:  [{ width: "92vw", ratio: 99 }]
+  };
+
+  function setImage(img, src, slots, eager) {
+    img.loading = eager ? "eager" : "lazy";
+    if (eager) img.setAttribute("fetchpriority", "high");
+    var info = IMAGES[src];
+    if (info && info.widths.length) {
+      var stem = ROOT + src.replace("assets/images/", "assets/images-web/").replace(/\.\w+$/, "");
+      var set = info.widths.map(function (w) { return stem + "-" + w + ".webp " + w + "w"; });
+      if (info.widths[info.widths.length - 1] < Math.min(info.w, 1600)) set.push(ROOT + src + " " + info.w + "w");
+      img.sizes = slots.map(function (s) {
+        var cover = Math.max(1, info.w / info.h / s.ratio);
+        var width = cover > 1.01 ? "calc(" + s.width + " * " + cover.toFixed(2) + ")" : s.width;
+        return (s.max ? "(max-width: " + s.max + "px) " : "") + width;
+      }).join(", ");
+      img.srcset = set.join(", ");
+    } else {
+      img.removeAttribute("srcset");
+      img.removeAttribute("sizes");
+    }
+    img.src = ROOT + src;
+  }
+
+  function buildImage(entry, className, slots, eager) {
     var img = document.createElement("img");
     img.className = className;
-    img.src = ROOT + entry.imageSrc;
     img.alt = entry.imageAlt ? text(entry.imageAlt) : "";
-    img.loading = "lazy";
+    setImage(img, entry.imageSrc, slots, eager);
     return img;
   }
 
@@ -256,10 +300,9 @@
   function buildThumbImage(entry, className) {
     var img = document.createElement("img");
     img.className = className;
-    img.src = ROOT + (entry.thumbSrc || entry.imageSrc);
     var altKey = entry.thumbSrc ? (entry.thumbAltKey || entry.imageAlt) : entry.imageAlt;
     img.alt = altKey ? text(altKey) : "";
-    img.loading = "lazy";
+    setImage(img, entry.thumbSrc || entry.imageSrc, SLOTS.thumb);
     return img;
   }
 
@@ -307,15 +350,27 @@
   // 2 → two columns; 3 → first cell large left + two stacked right; 4 → 2×2
   // (style.css .featured-collage--N). The whole grid links to the sub-page when
   // there is one.
-  function buildCollage(entry, gallery) {
+  // Collage cell widths: a share of the full-width frame. Three cells: the first
+  // is two thirds wide (full width on phones), the others one third (half).
+  function collageSlots(count, i) {
+    var three = count === 3;
+    var share = !three ? 0.5 : (i === 0 ? 0.67 : 0.33);
+    var phoneShare = three && i === 0 ? 1 : 0.5;
+    var ratio = three ? 1.19 : (count === 2 ? 8 / 9 : 16 / 9);
+    var phoneRatio = three ? 2.67 : ratio;
+    return SLOTS.stacked.map(function (s, n) {
+      return { max: s.max, width: "calc(" + s.width + " * " + (n ? share : phoneShare) + ")", ratio: n ? ratio : phoneRatio };
+    });
+  }
+
+  function buildCollage(entry, gallery, eager) {
     var media = document.createElement("div");
     media.className = "featured-entry-media featured-collage featured-collage--" + gallery.length;
-    gallery.forEach(function (cell) {
+    gallery.forEach(function (cell, i) {
       var img = document.createElement("img");
       img.className = "featured-collage-image";
-      img.src = ROOT + cell.src;
       img.alt = cell.altKey ? text(cell.altKey) : "";
-      img.loading = "lazy";
+      setImage(img, cell.src, collageSlots(gallery.length, i), eager);
       media.appendChild(img);
     });
     return media;
@@ -331,6 +386,7 @@
     if (!FEATURED_LAYOUTS[layout]) layout = "stacked";
     var gallery = layout === "collage" ? validGallery(entry) : [];
     if (layout === "collage" && gallery.length < GALLERY_MIN) layout = "stacked";
+    var eager = i === 0;   // the first featured photo loads right away
     var hasMedia = layout === "collage" || !!entry.imageSrc;
 
     var article = document.createElement("article");
@@ -338,7 +394,7 @@
       (hasMedia ? FEATURED_LAYOUTS[layout] : "featured-entry--text-only");
 
     if (layout === "collage") {
-      var collage = buildCollage(entry, gallery);
+      var collage = buildCollage(entry, gallery, eager);
       // The link wraps the grid; the grid keeps the media class so the
       // preset rules still place it.
       var wrapped = linkImage(collage, entry.subpageUrl, text(entry.titleKey));
@@ -347,7 +403,7 @@
     } else if (entry.imageSrc) {
       var media = document.createElement("div");
       media.className = "featured-entry-media";
-      media.appendChild(linkImage(buildImage(entry, "featured-entry-image"), entry.subpageUrl, text(entry.titleKey)));
+      media.appendChild(linkImage(buildImage(entry, "featured-entry-image", SLOTS[layout === "stacked" ? "stacked" : "side"], eager), entry.subpageUrl, text(entry.titleKey)));
       article.appendChild(media);
     }
 
@@ -717,6 +773,8 @@
     buildPartOfLink: buildPartOfLink,
     buildImage: buildImage,
     linkImage: linkImage,
+    setImage: setImage,
+    imageSlots: SLOTS,
     buildFeatured: buildFeatured,
     buildRow: buildRow,
     targetFromHash: targetFromHash,

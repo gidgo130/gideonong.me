@@ -1,5 +1,5 @@
 #!/bin/sh
-# pre-commit — two jobs. Dev-side tooling only (the site deploys as plain
+# pre-commit — three jobs. Dev-side tooling only (the site deploys as plain
 # static files).
 #
 # One-time setup per clone:  git config core.hooksPath .githooks
@@ -12,6 +12,8 @@
 # 2. Regenerate js/docs-data.js and the pages' fallback document links from
 #    assets/pdfs/ and stage them. Never blocks: if node is missing, warn and
 #    continue. A page that also has unstaged edits is left for you to stage.
+# 3. Drop outdated small picture copies (scripts/check-image-sizes.js), so a
+#    replaced photo never shows its old version. Never blocks.
 
 if command -v node >/dev/null 2>&1; then
   node scripts/check-staged-data.js || exit 1
@@ -50,6 +52,13 @@ if command -v node >/dev/null 2>&1; then
   else
     echo "pre-commit: scripts/build-docs-manifest.js failed — js/docs-data.js not regenerated" >&2
   fi
+  for f in $(node scripts/check-image-sizes.js | sed -n 's/^image sizes: //p'); do
+    if printf '%s\n' "$dirty" | grep -qxF "$f"; then
+      echo "pre-commit: $f changed (outdated picture copies) but also has unstaged edits — stage it yourself" >&2
+    else
+      git add "$f"
+    fi
+  done
 else
   echo "pre-commit: node not found on PATH — js/docs-data.js not regenerated (run scripts/build-docs-manifest.js later)" >&2
 fi

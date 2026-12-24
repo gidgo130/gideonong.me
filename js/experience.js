@@ -70,10 +70,9 @@
     media.className = "exp-band-media";
     var img = document.createElement("img");
     img.className = "exp-band-image";
-    img.src = siteData.root + entry.imageSrc;
     // Alt from the entry's imageAltKey (image-manifest text); fallback role — org.
     img.alt = entry.imageAltKey ? text(entry.imageAltKey) : text(entry.roleKey) + " — " + text(entry.orgKey);
-    img.loading = "lazy";
+    siteData.setImage(img, entry.imageSrc, siteData.imageSlots.band);
     media.appendChild(siteData.linkImage(img, entry.imageLink, text(entry.roleKey)));
     return media;
   }

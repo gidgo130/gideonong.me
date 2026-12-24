@@ -653,9 +653,9 @@ Goal: site works cleanly on phone and tablet; typography and visual polish compl
 
 - [X] Mobile nav: hamburger menu (☰) at 768px breakpoint → vertical link dropdown — built on
   all four pages; closes on link tap, outside click, and Escape
-- [ ] Review all pages at 375px (iPhone SE), 768px (iPad), 1280px (desktop) — projects.html
-  verified at all three, light and dark, on 2026-09-20. index / about / experience not
-  re-reviewed since their own builds.
+- [X] Review all pages at 375px (iPhone SE), 768px (iPad), 1280px (desktop) — done 2026-12-24 in
+  Chromium, light, EN + ES: the four main pages and the three project sub-pages. Safari and
+  Firefox are the cross-browser item below.
 - [ ] Typography pass: review practicaltypography.com Line Length, Font Size, Bold/Italic
   sections before adjusting any font sizes or line heights
 - [ ] Scroll-triggered fade-ins: IntersectionObserver on project cards and sections — partly
@@ -663,7 +663,8 @@ Goal: site works cleanly on phone and tablet; typography and visual polish compl
   ~300ms). index.html has no observer, and about.html uses its own scroll-driven effects under
   the carve-outs. Index rows deliberately do **not** fade on scroll — they only transition
   opacity under the tag filter, so a filter change is never mistaken for a scroll animation.
-- [ ] Optimize all images (compress, correct dimensions, add alt text to every image)
+- [X] Optimize all images — 2026-12-24: WebP copies at up to four widths (CLAUDE.md → Responsive
+  pictures)
 - [ ] Add real project photos, diagrams, and embedded PDFs where available
 - [ ] Cross-browser test (Chrome, Firefox, Safari desktop + mobile)
 - [ ] Dark palettes in css/style.css (found 2026-10-16 while building the /learning hub frame):

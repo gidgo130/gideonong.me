@@ -49,7 +49,7 @@
   function buildHero() {
     if (!entry.imageSrc) return null;
     var figure = el("figure", "project-page-hero");
-    figure.appendChild(siteData.buildImage(entry, "project-page-hero-image"));
+    figure.appendChild(siteData.buildImage(entry, "project-page-hero-image", siteData.imageSlots.pageHero, true));
     return figure;
   }
 
@@ -90,9 +90,8 @@
       a.target = "_blank";
       a.rel = "noopener";
       var img = el("img", "project-page-photo-image");
-      img.src = root + ph.src;
       img.alt = text(ph.altKey);
-      img.loading = "lazy";
+      siteData.setImage(img, ph.src, siteData.imageSlots.pagePhoto);
       a.appendChild(img);
       a.addEventListener("click", function (e) {
         if (!lightbox || typeof lightbox.showModal !== "function") return; // no <dialog> → follow the link
@@ -139,9 +138,9 @@
     lbImg = el("img", "lightbox-image");
     lbCaption = el("figcaption", "lightbox-caption");
     // Start on the first photo so the (closed) dialog never holds an empty
-    // <img>; the file is already on the page, so nothing extra is fetched.
+    // <img>; it loads lazily, so nothing is fetched until the dialog opens.
     var first = validPhotos()[0];
-    lbImg.src = root + first.src;
+    siteData.setImage(lbImg, first.src, siteData.imageSlots.lightbox);
     lbImg.alt = text(first.altKey);
     lbCaption.textContent = text(first.altKey);
     figure.appendChild(lbImg);
@@ -168,7 +167,7 @@
     if (!list.length) return;
     lbIndex = (i + list.length) % list.length;
     var ph = list[lbIndex];
-    lbImg.src = root + ph.src;
+    siteData.setImage(lbImg, ph.src, siteData.imageSlots.lightbox);
     lbImg.alt = text(ph.altKey);
     lbCaption.textContent = text(ph.altKey);
     var many = list.length > 1;

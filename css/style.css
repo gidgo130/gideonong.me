@@ -864,6 +864,10 @@ h2.section-heading {
   position: relative;
   background: var(--bg-section);                 /* cream base = the §2 band */
 }
+/* Tablets: a tall screen would leave a long empty band above "Who am I?". */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .about-intro{ --header-h: min(84vh, 640px); }
+}
 /* full-width §1 header band, painted behind the content, crisp bottom edge */
 .about-intro::before{
   content:""; position:absolute; left:0; right:0; top:0;
@@ -1151,13 +1155,16 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
 /* auto-fit, not a fixed two columns: while the interesting-sites block is
    hidden (about.html, `hidden` attribute) the settings panel takes the row. */
 .section-settings {
-  background: var(--bg-section);
-  padding: clamp(48px, 8vw, 72px) clamp(16px, 4vw, 36px);
+  --box: 1100px;                          /* same box as .about-intro-grid */
+  --side: clamp(16px, 4vw, 36px);
+  background: var(--bg-section);          /* full-width band; the padding centers the content */
+  padding: clamp(48px, 8vw, 72px) max(var(--side), calc((100% - var(--box)) / 2 + var(--side)));
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: clamp(32px, 5vw, 64px);
-  max-width: 1100px;
-  margin: 0 auto;
+}
+@media (min-width: 1440px) {
+  .section-settings { --box: 1250px; }
 }
 
 .settings-panel,
@@ -1315,47 +1322,48 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
 
 /* --------------------------------------------------------------------------
    about.html — mobile fallback (stack single column below 768px)
-   The scroll travel + morph are desktop-only; on mobile the portrait is static
-   and all three buttons (resume, CV, transcript) show stacked and tappable.
+   No scroll travel or morph on phones (2026-12-24): name, portrait, then the
+   résumé, CV and transcript buttons, then "Who am I?", all in normal flow.
    -------------------------------------------------------------------------- */
 @media (max-width: 767px) {
-  /* ===== About intro (mobile): single column; the portrait travels down a TALL
-     header and the buttons morph — same engine as desktop (see about.js). ===== */
-  .about-intro{ position:relative; background: var(--bg); }
+  .about-intro{ background: var(--bg); }
   .about-intro::before, .about-intro::after{ display:none; }
-  .about-intro-grid{ display:block; max-width:none; padding:0; }
-  .about-intro-left{ display:block; }
+  /* display: contents lifts §1 and §2 out of their wrapper, so the portrait
+     column can be ordered between them. */
+  .about-intro-grid{ display:flex; flex-direction:column; align-items:stretch; gap:0; max-width:none; padding:0; }
+  .about-intro-left{ display:contents; }
+  #about-s1{ order:1; }
+  .about-photo-col{ order:2; }
+  #about-s2{ order:3; }
 
-  #about-s1{
-    position:relative; width:100%;
-    min-height: 118vh;                                  /* header runway: room to travel + morph */
-    padding: 56px clamp(16px,5vw,28px) 0;               /* 56px = breathing room below the red banner */
+  .section-about-hero{
+    min-height:0; display:block;
+    padding: 40px clamp(16px,5vw,28px) 0;
   }
-  .section-about-hero{ min-height:0; display:block; }   /* name at the TOP of the header */
   .hero-name{ font-size: clamp(40px,12vw,60px); }
 
-  /* portrait + buttons overlay the header; about.js sets translateY (the travel).
-     Centred with left+margin so the JS transform (Y only) doesn't fight it. */
   .about-photo-col{
-    position:absolute; top:0; z-index:2; margin:0;
-    left:50%; margin-left: calc(-1 * min(31vw,150px));
-    width: min(62vw,300px);
+    width: min(72vw,300px);
+    margin: 28px auto 40px;
+    will-change:auto;
   }
-  .morph-svg{ display:block !important; }
+  .about-buttons{ min-height:0; display:flex; flex-direction:column; gap:12px; }
+  .about-buttons > .btn-resume,
+  .btn-resume-group{ position:static; opacity:1; pointer-events:auto; }
+  .btn-resume-group{ gap:12px; }
+  .about-buttons .btn-resume{ padding-inline:8px; }   /* "Descargar Historial Académico" stays on one line */
+  .btn-resume-group [data-btn="resume-copy"]{ display:none; }   /* the resume button already shows above */
+  .morph-svg{ display:none; }
 
-  /* The portrait finishes its travel INSIDE this section; about.js sets an
-     inline padding-top (measured from the portrait height) so the "Who am I?"
-     text always sits just below where the portrait lands. min-height keeps the
-     section tall even before that runs / if JS is off. */
   #about-s2{
-    position:relative; width:100vw; margin-left:calc(50% - 50vw);
-    box-sizing:border-box; background: var(--bg-section); border-top:1px solid var(--border);
-    min-height:92vh; display:block; padding: clamp(32px,8vw,48px) clamp(16px,5vw,28px) 56px;
+    min-height:0; display:block; background: var(--bg-section); border-top:1px solid var(--border);
+    padding: 40px clamp(16px,5vw,28px) 48px;
   }
   /* Statement on AI keeps the same side padding as "Who am I?" on phones. */
   .ai-content{
     padding: 0 clamp(16px,5vw,28px);
   }
+  .section-settings{ --side: clamp(16px,5vw,28px); }
   .whoami-title{ font-size: clamp(34px,10vw,50px); }
   .whoami-content{ max-width:none; }
 
@@ -2554,6 +2562,11 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
 
 .project-page-section {
   margin: 0 0 22px;
+}
+
+/* No "Part of" line in between: keep the same space under the meta line. */
+.project-page-meta + .project-page-section {
+  margin-top: 24px;
 }
 
 .project-page-section-heading {
