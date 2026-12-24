@@ -1,6 +1,6 @@
 {
-  "transcript_printed": "2026-09-14",
-  "parsed_on": "2026-09-28",
+  "transcript_printed": "2026-12-23",
+  "parsed_on": "2026-12-23",
   "blocks": [
     {
       "kind": "exam",
@@ -454,78 +454,162 @@
       "year": 2026,
       "courses": [
         {
-          "code": "ME 3120",
-          "transcript_title": "Dynamic Systems Lab",
-          "credits": 0,
-          "grade": "",
-          "points": 0.0
-        },
-        {
           "code": "ME 3123",
           "transcript_title": "Dynamic Systems",
           "credits": 3,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 12.0
         },
         {
           "code": "ME 3063",
           "transcript_title": "Manufacturing Processes",
           "credits": 3,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 12.0
         },
         {
           "code": "SPAN 4983",
           "transcript_title": "Latin American Lit",
           "credits": 3,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 12.0
         },
         {
           "code": "MATH 4003",
           "transcript_title": "Advanced Calculus I",
           "credits": 3,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 12.0
         },
         {
           "code": "QM 3023",
           "transcript_title": "Operations Management I",
           "credits": 3,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 12.0
         },
         {
           "code": "MATH 3971",
           "transcript_title": "Seminar in Mathematics",
           "credits": 1,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 4.0
         },
         {
           "code": "ME 4863",
           "transcript_title": "ST: Intro Aerospace Eng",
           "credits": 3,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 12.0
         },
         {
           "code": "ME 4863",
           "transcript_title": "ST: Mech Composite Mate",
           "credits": 3,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 12.0
         },
         {
           "code": "MATH 5423",
           "transcript_title": "Probability",
           "credits": 3,
-          "grade": "",
-          "points": 0.0
+          "grade": "A",
+          "points": 12.0
         },
         {
           "code": "STAT 4843",
           "transcript_title": "Mathematical Statistics",
+          "credits": 3,
+          "grade": "A",
+          "points": 12.0
+        }
+      ],
+      "term_totals": {
+        "earned": 28,
+        "attempted": 28,
+        "gpa_hours": 28,
+        "grade_points": 112.0,
+        "gpa": 4.0
+      },
+      "cumulative_totals": {
+        "earned": 155,
+        "attempted": 155,
+        "gpa_hours": 117,
+        "grade_points": 468.0,
+        "gpa": 4.0
+      }
+    },
+    {
+      "kind": "term",
+      "season": "Spring",
+      "year": 2027,
+      "courses": [
+        {
+          "code": "MATH 4053",
+          "transcript_title": "Differential Geometry",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "ME 4043",
+          "transcript_title": "Automotive Design",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "ME 4863",
+          "transcript_title": "ST: Bicycle Sci and Eng",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "ME 4863",
+          "transcript_title": "ST: Machine Dsgn Elemen",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "ME 4093",
+          "transcript_title": "Finite Element Analysis",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "ME 4053",
+          "transcript_title": "System Dynamic Control",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "MATH 5503",
+          "transcript_title": "Stochastic Model Simltn",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "ECE 5413",
+          "transcript_title": "Neural Networks",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "ES 4863",
+          "transcript_title": "ST: Engr or Sci to CEO",
+          "credits": 3,
+          "grade": "",
+          "points": 0.0
+        },
+        {
+          "code": "MSTU 3003",
+          "transcript_title": "Public Space & the City",
           "credits": 3,
           "grade": "",
           "points": 0.0

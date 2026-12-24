@@ -285,6 +285,7 @@ class ServiceTests(unittest.TestCase):
             # file having any (all titles were verified on 2026-09-29)
             titles = json.loads(r.path("titles").read_text(encoding="utf-8"))
             data = json.loads(r.path("data").read_text(encoding="utf-8"))
+            printed = data["transcript_printed"].replace("-", "")  # file dates follow the TU print date
             on_transcript = [c["code"] for b in data["blocks"] for c in b.get("courses", [])]
             first = next(k for k in on_transcript if isinstance(titles.get(k), dict) and "verified" in titles[k])
             titles[first]["verified"] = False
@@ -297,11 +298,11 @@ class ServiceTests(unittest.TestCase):
             res = j["result"]
             self.assertTrue(res["ok"], j["log"][-5:])
             self.assertEqual(len(res["wrote"]), 2)
-            self.assertEqual(sorted(p.name for p in (r.root / paths.OUTPUT_DIR).glob("*.docx")), ["en Gideon Ong Transcript 20260914.docx", "es Gideon Ong Transcript 20260914.docx"])
+            self.assertEqual(sorted(p.name for p in (r.root / paths.OUTPUT_DIR).glob("*.docx")), [f"en Gideon Ong Transcript {printed}.docx", f"es Gideon Ong Transcript {printed}.docx"])
             self.assertGreater(len(res["unverified"]), 0)
             self.assertEqual(len(res["adjustments"]), 2)
             self.assertEqual(res["stopped"], [])
-            self.assertEqual([d["name"] for d in r.svc.state_json()["docx"]][:1], ["en Gideon Ong Transcript 20260914.docx"])
+            self.assertEqual([d["name"] for d in r.svc.state_json()["docx"]][:1], [f"en Gideon Ong Transcript {printed}.docx"])
             # --strict stops on the unverified titles
             r.svc.start_build(strict=True, stamp="20260101", pdf=False)
             j = wait(r.svc, 180)

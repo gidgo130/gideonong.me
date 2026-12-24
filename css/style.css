@@ -40,10 +40,11 @@
   --bg-section:   #EDE6D5;
   --nav-bg:       #FFFFFF;
   --ink:          #1A1A17;
-  --muted:        #6B6963;
+  --muted:        #65635D;   /* 4.8:1 on --bg-section */
+  --band-muted:   #504D46;   /* muted text on the Experience bands, 4.9:1 on the darkest */
   --bronze:       #6B4F1A;
   --bronze-mid:   #9B7340;
-  --rose:         #B87A7A;
+  --rose:         #9A5C5C;   /* 4.9:1 on --bg */
   --rose-light:   #E8D0D4;
   --border:       #DDD5C8;
   --footer-bg:    #1A1510;
@@ -129,6 +130,18 @@ button {
   cursor: pointer;
   background: none;
   border: none;
+}
+
+/* Read by screen readers, not shown (the h1 on projects.html and experience.html) */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 /* The hidden attribute must win over any display rule below (e.g. .btn-resume
@@ -899,6 +912,9 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
   margin:0 0 clamp(18px, 3.5vh, 32px);
 }
 .whoami-content{ max-width:760px; }       /* wider text block */
+.honors-title{ font-family:var(--font-serif); color:var(--ink); font-size:clamp(19px, 0.8vw + 15px, 24px); font-weight:600; margin:28px 0 10px; }
+.honors-list{ list-style:disc; margin:0 0 18px; padding-left:20px; font-size:clamp(15px, 0.6vw + 12px, 18px); line-height:1.6; }
+.honors-list li{ margin:0 0 6px; }
 .whoami-content p{ font-size: clamp(15px, 0.6vw + 12px, 18px); line-height:1.75; margin:0 0 18px; }
 
 /* Portrait + buttons column. about.js sets its transform per frame (the travel);
@@ -1242,7 +1258,6 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
      data-theme="dark"|"light"   viewTheme            (falls back to OS setting)
      data-readability="1"        viewReadability
      data-colorblind="1"         viewColorblind
-     data-hide-precollege="1"    viewShowPrecollege != "1"
    ========================================================================== */
 
 /* ---- Dark mode: override the palette tokens; everything token-driven follows.
@@ -1253,6 +1268,7 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
   --nav-bg:       #1B1710;
   --ink:          #ECE6DA;
   --muted:        #E4DCCE;
+  --band-muted:   var(--muted);
   --bronze:       #CE9E4F;   /* lightened — the #6B4F1A brand bronze is unreadable on dark */
   --bronze-mid:   #B9894A;
   --rose:         #D89A9A;
@@ -1278,6 +1294,7 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
 :root[data-readability] .whoami-content p,
 :root[data-readability] .ai-content p,
 :root[data-readability] .exp-hero-para,
+:root[data-readability] .exp-hero-certs,
 :root[data-readability] .site-desc { max-width: 66ch; }
 :root[data-readability] a.iel-chip,
 :root[data-readability] .interesting-sites a,
@@ -1288,18 +1305,13 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
    text links so meaning never depends on color alone. Most impactful once
    projects/experience gain colored tags — see the toggle note in the panel. */
 :root[data-colorblind] {
-  --rose:       #3F79A8;
+  --rose:       #38709C;   /* 5:1 on --bg */
   --rose-light: #D6E3EF;
 }
 :root[data-colorblind] a.iel-chip,
 :root[data-colorblind] .interesting-sites a,
 :root[data-colorblind] .ai-content a { text-decoration: underline; text-underline-offset: 2px; }
 
-/* ---- Pre-college toggle: hides .pre-college elements site-wide when off.
-   .always-visible (e.g. Eagle Scout) ignores this toggle. -------------------- */
-:root[data-hide-precollege] .pre-college:not(.always-visible) {
-  display: none;
-}
 
 /* --------------------------------------------------------------------------
    about.html — mobile fallback (stack single column below 768px)
@@ -1423,6 +1435,15 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
   margin: 0;
 }
 
+.exp-hero-certs {
+  font-size: clamp(13px, 0.3vw + 11.5px, 15px);
+  line-height: 1.6;
+  color: var(--footer-text);
+  border-top: 1px solid rgba(212, 201, 187, 0.3);
+  padding-top: 14px;
+  margin: 18px 0 0;
+}
+
 .exp-hero-tiles {
   min-width: 0;
   min-height: 0;
@@ -1501,6 +1522,7 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
 }
 
 .exp-band {
+  --muted: var(--band-muted);   /* darker than the page grey: the bands are tinted */
   width: 100%;
   max-width: 100%;
   background: var(--entry-bg, var(--bg));

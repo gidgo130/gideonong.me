@@ -47,6 +47,12 @@
     "source": "transcript",
     "verified": true
   },
+  "ECE 5413": {
+    "en": "Neural Networks",
+    "es": "Redes Neuronales",
+    "source": "confirmed by Gideon",
+    "verified": true
+  },
   "ECON 2013": {
     "en": "Principles of Economics I: Macroeconomics",
     "es": "Principios de Economía I: Macroeconomía",
@@ -107,6 +113,12 @@
         "en": "Special Topics: AI for Engineers",
         "es": "Temas selectos: IA para ingenieros",
         "source": "transcript (section title)",
+        "verified": true
+      },
+      "ST: Engr or Sci to CEO": {
+        "en": "Engineer or Scientist to CEO",
+        "es": "De Ingeniero o Científico a CEO",
+        "source": "confirmed by Gideon",
         "verified": true
       }
     }
@@ -171,6 +183,12 @@
     "source": "transcript",
     "verified": true
   },
+  "MATH 4053": {
+    "en": "Differential Geometry",
+    "es": "Geometría Diferencial",
+    "source": "confirmed by Gideon",
+    "verified": true
+  },
   "MATH 4123": {
     "en": "Linear Algebra and Matrix Theory",
     "es": "Álgebra Lineal y Teoría de Matrices",
@@ -193,6 +211,12 @@
     "en": "Probability",
     "es": "Probabilidad",
     "source": "transcript",
+    "verified": true
+  },
+  "MATH 5503": {
+    "en": "Stochastic Modeling and Simulation",
+    "es": "Modelado y Simulación Estocásticos",
+    "source": "confirmed by Gideon",
     "verified": true
   },
   "ME 1123": {
@@ -237,16 +261,28 @@
     "source": "transcript",
     "verified": true
   },
-  "ME 3120": {
-    "en": "Dynamic Systems Laboratory",
-    "es": "Laboratorio de Sistemas Dinámicos",
-    "source": "transcript",
-    "verified": true
-  },
   "ME 3123": {
     "en": "Dynamic Systems",
     "es": "Sistemas Dinámicos",
     "source": "bulletin.utulsa.edu (search result, catoid 36)",
+    "verified": true
+  },
+  "ME 4043": {
+    "en": "Automotive Design",
+    "es": "Diseño Automotriz",
+    "source": "confirmed by Gideon",
+    "verified": true
+  },
+  "ME 4053": {
+    "en": "System Dynamics and Control",
+    "es": "Dinámica y Control de Sistemas",
+    "source": "confirmed by Gideon",
+    "verified": true
+  },
+  "ME 4093": {
+    "en": "Finite Element Analysis",
+    "es": "Análisis por Elementos Finitos",
+    "source": "confirmed by Gideon",
     "verified": true
   },
   "ME 4863": {
@@ -262,6 +298,18 @@
         "es": "Temas selectos: Mecánica de Materiales Compuestos",
         "source": "transcript (section title)",
         "verified": true
+      },
+      "ST: Bicycle Sci and Eng": {
+        "en": "Bicycle Science and Engineering",
+        "es": "Ciencia e Ingeniería de la Bicicleta",
+        "source": "confirmed by Gideon",
+        "verified": true
+      },
+      "ST: Machine Dsgn Elemen": {
+        "en": "Machine Design Elements",
+        "es": "Elementos de Diseño de Máquinas",
+        "source": "confirmed by Gideon",
+        "verified": true
       }
     }
   },
@@ -269,6 +317,12 @@
     "en": "Principles of Marketing",
     "es": "Principios de Mercadotecnia",
     "source": "bulletin.utulsa.edu (search result, catoid 29)",
+    "verified": true
+  },
+  "MSTU 3003": {
+    "en": "Public Space and the City",
+    "es": "El Espacio Público y la Ciudad",
+    "source": "confirmed by Gideon",
     "verified": true
   },
   "PHYS 2051": {

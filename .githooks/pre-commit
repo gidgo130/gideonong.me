@@ -9,8 +9,9 @@
 #    tokens must never be committed. Rules: scripts/check-staged-data.js. Without
 #    node, a name-only fallback runs. For a genuine false positive:
 #    git commit --no-verify
-# 2. Regenerate js/docs-data.js from assets/pdfs/ and stage it. Never blocks:
-#    if node is missing, warn and continue.
+# 2. Regenerate js/docs-data.js and the pages' fallback document links from
+#    assets/pdfs/ and stage them. Never blocks: if node is missing, warn and
+#    continue. A page that also has unstaged edits is left for you to stage.
 
 if command -v node >/dev/null 2>&1; then
   node scripts/check-staged-data.js || exit 1
@@ -35,8 +36,17 @@ $f"; fi
 fi
 
 if command -v node >/dev/null 2>&1; then
-  if node scripts/build-docs-manifest.js; then
+  dirty=$(git diff --name-only)
+  if out=$(node scripts/build-docs-manifest.js); then
+    printf '%s\n' "$out"
     git add js/docs-data.js
+    for f in $(printf '%s\n' "$out" | sed -n 's/^docs fallback: //p'); do
+      if printf '%s\n' "$dirty" | grep -qxF "$f"; then
+        echo "pre-commit: $f has new document links but also unstaged edits — stage it yourself" >&2
+      else
+        git add "$f"
+      fi
+    done
   else
     echo "pre-commit: scripts/build-docs-manifest.js failed — js/docs-data.js not regenerated" >&2
   fi

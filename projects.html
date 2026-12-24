@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Projects — Gideon A. Ong</title>
+  <title data-i18n="titleProjects">Projects — Gideon A. Ong</title>
   <meta name="description" content="Engineering projects by Gideon A. Ong: failure analysis, fabrication, data tools, and research.">
   <!-- Link previews (static EN; scrapers don't run JS). Card: assets/images/og/projects.jpg,
        made by scripts/make-og-cards.py. See CLAUDE.md → Link previews. -->
@@ -32,7 +32,6 @@
         el.setAttribute("data-theme", t);
         if (ls.getItem("viewReadability") === "1") el.setAttribute("data-readability", "1");
         if (ls.getItem("viewColorblind") === "1") el.setAttribute("data-colorblind", "1");
-        if (ls.getItem("viewShowPrecollege") !== "1") el.setAttribute("data-hide-precollege", "1");
       } catch (e) { /* storage blocked — site renders in its default light theme */ }
     })();
   </script>
@@ -78,6 +77,7 @@
        filtered. A plain <div>, not a <form>, so Enter is handled by the script
        and can never navigate. Phase 3 swaps the body of searchEntries() for
        TF-IDF — this markup does not change. -->
+  <h1 class="visually-hidden" data-i18n="navProjects">Projects</h1>
   <div class="search-band" id="search-band">
     <div class="search-band-inner">
       <div class="search-field" id="project-search-field">
@@ -142,7 +142,7 @@
       <a href="https://www.linkedin.com/in/gideon-a-ong" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/gidgo130" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <a class="btn-resume-footer" data-i18n="resumeBtn" data-doc-link="resume" href="assets/pdfs/resume/en%20Gideon%20Ong%20Resume%2020260915.pdf" target="_blank" rel="noopener">Download Resume</a>
+    <a class="btn-resume-footer" data-i18n="resumeBtn" data-doc-link="resume" href="assets/pdfs/resume/en%20Gideon%20Ong%20Resume%2020261125.pdf" target="_blank" rel="noopener">Download Resume</a>
     <p class="footer-copy" data-i18n="footerCopyright">© Gideon A. Ong</p>
   </footer>
 

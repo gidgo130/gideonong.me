@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Experience — Gideon A. Ong</title>
+  <title data-i18n="titleExperience">Experience — Gideon A. Ong</title>
   <meta name="description" content="Gideon A. Ong — engineering internships, machine shop, research, and grading experience.">
   <!-- Link previews (static EN; scrapers don't run JS). Card: assets/images/og/experience.jpg,
        made by scripts/make-og-cards.py. See CLAUDE.md → Link previews. -->
@@ -32,7 +32,6 @@
         el.setAttribute("data-theme", t);
         if (ls.getItem("viewReadability") === "1") el.setAttribute("data-readability", "1");
         if (ls.getItem("viewColorblind") === "1") el.setAttribute("data-colorblind", "1");
-        if (ls.getItem("viewShowPrecollege") !== "1") el.setAttribute("data-hide-precollege", "1");
       } catch (e) { /* storage blocked — site renders in its default light theme */ }
     })();
   </script>
@@ -83,8 +82,10 @@
          js/experience.js finds an entry with status: "current", which replaces it
          with the expHeroStatusCurrent template filled from that entry. -->
     <div class="exp-hero-content">
+      <h1 class="visually-hidden" data-i18n="navExperience">Experience</h1>
       <p class="exp-hero-status" id="exp-hero-status" data-i18n="expHeroStatus"></p>
       <p class="exp-hero-para" data-i18n="expHeroPara"></p>
+      <p class="exp-hero-certs" data-i18n="expHeroCerts"></p>
     </div>
     <div class="exp-hero-tiles">
       <figure class="exp-tile exp-tile--tall">
@@ -118,7 +119,7 @@
       <a href="https://www.linkedin.com/in/gideon-a-ong" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/gidgo130" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <a class="btn-resume-footer" data-i18n="resumeBtn" data-doc-link="resume" href="assets/pdfs/resume/en%20Gideon%20Ong%20Resume%2020260915.pdf" target="_blank" rel="noopener">Download Resume</a>
+    <a class="btn-resume-footer" data-i18n="resumeBtn" data-doc-link="resume" href="assets/pdfs/resume/en%20Gideon%20Ong%20Resume%2020261125.pdf" target="_blank" rel="noopener">Download Resume</a>
     <p class="footer-copy" data-i18n="footerCopyright">© Gideon A. Ong</p>
   </footer>
 

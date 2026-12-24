@@ -480,21 +480,14 @@
       } catch (e) { /* storage unavailable — the toggle still works for this visit */ }
     }
 
-    var preCollege  = document.getElementById("toggle-pre-college");
     var readability = document.getElementById("toggle-readability");
     var colorblind  = document.getElementById("toggle-colorblind");
     var darkMode    = document.getElementById("toggle-dark-mode");
 
     // Reflect the already-applied state (from the <head> script) in each switch.
-    if (preCollege)  preCollege.checked  = !el.hasAttribute("data-hide-precollege");
     if (readability) readability.checked = el.hasAttribute("data-readability");
     if (colorblind)  colorblind.checked  = el.hasAttribute("data-colorblind");
     if (darkMode)    darkMode.checked    = el.getAttribute("data-theme") === "dark";
-
-    if (preCollege) preCollege.addEventListener("change", function () {
-      if (preCollege.checked) { el.removeAttribute("data-hide-precollege"); store("viewShowPrecollege", "1"); }
-      else                    { el.setAttribute("data-hide-precollege", "1"); store("viewShowPrecollege", "0"); }
-    });
 
     if (readability) readability.addEventListener("change", function () {
       if (readability.checked) { el.setAttribute("data-readability", "1"); store("viewReadability", "1"); }

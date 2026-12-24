@@ -14,6 +14,10 @@
 // Transcript PDFs are produced by scripts/transcript/ (Python, dev-only — see its
 // README); resume and CV PDFs are exported by hand.
 //
+// It also points the no-JavaScript fallback href of every [data-doc-link] link in the
+// pages at the same newest EN file (js/main.js replaces it when it runs). Each page it
+// rewrites is printed as "docs fallback: <file>" so the hook can stage it.
+//
 // The output is stable (sorted keys, LF line endings) and only rewritten when
 // its content changes, so commits stay clean. Always exits 0.
 
@@ -112,6 +116,30 @@ if (prev === next) {
   fs.writeFileSync(OUT, next, "utf8");
   console.log("docs manifest: wrote js/docs-data.js");
 }
+// Fallback hrefs: only the href value changes; line endings and the rest of the file stay.
+function updateFallbacks() {
+  const pages = [];
+  ["", "projects/"].forEach((dir) => {
+    let names = [];
+    try { names = fs.readdirSync(path.join(ROOT, dir)); } catch (e) { return; }
+    names.filter((n) => n.endsWith(".html")).sort().forEach((n) => pages.push([dir + n, dir ? "../" : ""]));
+  });
+  pages.forEach(([rel, up]) => {
+    const abs = path.join(ROOT, rel);
+    const before = fs.readFileSync(abs, "utf8");
+    const after = before.replace(/<a\b[^>]*\bdata-doc-link="(\w+)"[^>]*>/g, (tag, type) => {
+      const file = docs[type] && (docs[type].en || docs[type].es);
+      if (!file) return tag;
+      return tag.replace(/(\shref=")[^"]*"/, (m, pre) => pre + up + file.split("/").map(encodeURIComponent).join("/") + '"');
+    });
+    if (after !== before) {
+      fs.writeFileSync(abs, after, "utf8");
+      console.log("docs fallback: " + rel);
+    }
+  });
+}
+updateFallbacks();
+
 Object.keys(docs).forEach((t) => {
   Object.keys(docs[t]).forEach((l) => { console.log(`  ${t}.${l}: ${docs[t][l] || "(none)"}`); });
 });

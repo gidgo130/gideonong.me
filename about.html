@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About — Gideon A. Ong</title>
+  <title data-i18n="titleAbout">About — Gideon A. Ong</title>
   <meta name="description" content="About Gideon A. Ong: background, plans, and résumé, CV and transcript downloads.">
   <!-- Link previews (static EN; scrapers don't run JS). Card: assets/images/og/about.jpg,
        made by scripts/make-og-cards.py. See CLAUDE.md → Link previews. -->
@@ -32,7 +32,6 @@
         el.setAttribute("data-theme", t);
         if (ls.getItem("viewReadability") === "1") el.setAttribute("data-readability", "1");
         if (ls.getItem("viewColorblind") === "1") el.setAttribute("data-colorblind", "1");
-        if (ls.getItem("viewShowPrecollege") !== "1") el.setAttribute("data-hide-precollege", "1");
       } catch (e) { /* storage blocked — site renders in its default light theme */ }
     })();
   </script>
@@ -80,8 +79,8 @@
         <section class="section-about-hero" id="about-s1">
           <h1 class="hero-name">Gideon A. Ong</h1>
           <div class="about-identifiers">
-            <p data-lang-variant="en" data-i18n="aboutIdentifiersEN">Engineer · Geographer · Federalist · Philomath</p>
-            <p data-lang-variant="es" data-i18n="aboutIdentifiersES">Ingeniero · Geógrafo · Federalista · Aprendiz eterno</p>
+            <p data-lang-variant="en" lang="en" data-i18n="aboutIdentifiersEN">Engineer · Geographer · Federalist · Philomath</p>
+            <p data-lang-variant="es" lang="es" data-i18n="aboutIdentifiersES">Ingeniero · Geógrafo · Federalista · Aprendiz eterno</p>
           </div>
         </section>
 
@@ -92,6 +91,12 @@
             <p data-i18n="whoamiBio1">[Bio paragraph 1 — EN]</p>
             <p data-i18n="whoamiBio2">[Bio paragraph 2 — EN]</p>
             <p data-i18n="whoamiBio3">[Bio paragraph 3 — EN]</p>
+            <h3 class="honors-title" data-i18n="honorsHeading">Honors</h3>
+            <ul class="honors-list">
+              <li data-i18n="honorHackworth"></li>
+              <li data-i18n="honorGeoChampionships"></li>
+              <li data-i18n="honorGeoOlympiad"></li>
+            </ul>
           </div>
         </section>
 
@@ -102,10 +107,10 @@
       <div class="about-photo-col" id="about-photo-col">
         <img class="about-headshot" src="assets/images/about/headshot.jpg" data-i18n-alt="headshotAlt" alt="Portrait of Gideon A. Ong">
         <div class="about-buttons" id="about-buttons">
-          <a class="btn-resume" data-btn="resume" data-doc-link="resume" data-i18n="resumeBtn" href="assets/pdfs/resume/resume.pdf" target="_blank" rel="noopener">Download Resume</a>
+          <a class="btn-resume" data-btn="resume" data-doc-link="resume" data-i18n="resumeBtn" href="assets/pdfs/resume/en%20Gideon%20Ong%20Resume%2020261125.pdf" target="_blank" rel="noopener">Download Resume</a>
           <div class="btn-resume-group" data-btn-group>
-            <a class="btn-resume" data-btn="cv" data-doc-link="cv" data-i18n="cvBtn" href="assets/pdfs/cv/cv.pdf" target="_blank" rel="noopener">Download Full CV</a>
-            <a class="btn-resume" data-btn="transcript" data-doc-link="transcript" data-i18n="transcriptBtn" href="assets/pdfs/transcript/transcript.pdf" target="_blank" rel="noopener">Download Transcript</a>
+            <a class="btn-resume" data-btn="cv" data-doc-link="cv" data-i18n="cvBtn" href="assets/pdfs/cv/en%20Gideon%20Ong%20CV%2020261125.pdf" target="_blank" rel="noopener">Download Full CV</a>
+            <a class="btn-resume" data-btn="transcript" data-doc-link="transcript" data-i18n="transcriptBtn" href="assets/pdfs/transcript/en%20Gideon%20Ong%20Transcript%2020260914.pdf" target="_blank" rel="noopener">Download Transcript</a>
           </div>
           <!-- .morph-svg is injected here by about.js -->
         </div>
@@ -153,14 +158,6 @@
       <p class="section-heading" data-i18n="settingsHeading">Viewing settings</p>
 
       <label class="toggle-row">
-        <span data-i18n="togglePreCollege">Show pre-college achievements</span>
-        <span class="toggle-visual">
-          <input type="checkbox" id="toggle-pre-college">
-          <span class="toggle-switch" aria-hidden="true"></span>
-        </span>
-      </label>
-
-      <label class="toggle-row">
         <span data-i18n="toggleReadability">Readability mode</span>
         <span class="toggle-visual">
           <input type="checkbox" id="toggle-readability">
@@ -199,7 +196,7 @@
       <a href="https://www.linkedin.com/in/gideon-a-ong" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/gidgo130" target="_blank" rel="noopener">GitHub</a>
     </div>
-    <a class="btn-resume-footer" data-i18n="resumeBtn" data-doc-link="resume" href="assets/pdfs/resume/en%20Gideon%20Ong%20Resume%2020260915.pdf" target="_blank" rel="noopener">Download Resume</a>
+    <a class="btn-resume-footer" data-i18n="resumeBtn" data-doc-link="resume" href="assets/pdfs/resume/en%20Gideon%20Ong%20Resume%2020261125.pdf" target="_blank" rel="noopener">Download Resume</a>
     <p class="footer-copy" data-i18n="footerCopyright">© Gideon A. Ong</p>
   </footer>
 

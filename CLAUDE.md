@@ -179,7 +179,7 @@ Stamen gold → deep bronze primary. Mid petal desaturated → rose-gold on cont
 --muted:        #6E6560    warm neutral grey
 --bronze:       #714A14    deep rich bronze (primary accent)
 --bronze-mid:   #9B7340    lighter bronze (hover states, tag borders)
---rose:         #B87A7A    muted rose-gold (ONLY on "say hello" email chip — nowhere else)
+--rose:         #9A5C5C    muted rose-gold (ONLY on "say hello" email chip — nowhere else)
 --rose-light:   #E8D0D4    very soft rose (border on "say hello" chip only)
 --border:       #DDD5C8    warm neutral divider
 --footer-bg:    #1C1510    very dark warm near-black
@@ -193,7 +193,8 @@ The original warm brass direction. Warmer and more golden than A, with a more no
 --bg-section:   #EDE6D5    warm parchment-tan (alternate sections)
 --nav-bg:       #FFFFFF    white
 --ink:          #1A1A17    warm near-black
---muted:        #6B6963    warm grey
+--muted:        #65635D    warm grey (4.8:1 on --bg-section)
+--band-muted:   #504D46    the same role on the tinted Experience bands (.exp-band sets --muted to it)
 --bronze:       #6B4F1A    brass-gold (slightly warmer/brighter than Palette A)
 --bronze-mid:   #9B7340    lighter brass
 --rose:         (not used in this palette)
@@ -263,7 +264,9 @@ Contents: resume download button (bronze/accent border), contact links, copyrigh
 ### Documents (resume / CV / transcript)
 - Buttons opt in with data-doc-link="resume" | "cv" | "transcript". js/main.js resolves
   the href from the generated manifest js/docs-data.js (const DOCS): active language →
-  the other language → the element's existing href. A type with no file in any language
+  the other language → the element's existing href. That existing href is the fallback for
+  visitors without JavaScript: scripts/build-docs-manifest.js keeps it on the newest EN file
+  and the pre-commit hook stages the pages it changed. Never edit it by hand. A type with no file in any language
   gets its buttons hidden (hidden attribute). No network requests, no localStorage.
 - To publish a new document: drop a dated PDF into assets/pdfs/<type>/ and commit. The
   pre-commit hook regenerates and stages js/docs-data.js. Filenames must match
@@ -617,8 +620,8 @@ helpers in js/data-helpers.js. Array order never matters — everything sorts by
   dateSeasonYear ("{season} {year}"), dateMonthYear (EN "{month} {year}", ES
   "{month} de {year}"), dateRange ("{from} – {to}"). Seasons capitalized in both
   languages; ES month names lowercase. `sortDate` stays the only ordering input; the dev
-  check flags a sortDate that disagrees with the dates (against `to` when it is a point,
-  else `from`: year must match, a month must match, a season must contain the month).
+  check flags a sortDate that disagrees with the dates (it must fit `to` when that is a
+  point, or `from`, so a finished role may sort by its start: year must match, a month must match, a season must contain the month).
 - Home featured presets: optional `homeLayout` ("stacked" default | "imageLeft" |
   "imageRight" | "collage") and, for collage only, `gallery: [{ src, altKey }]` — the 2–4
   collage cells themselves (imageSrc is not one). Ignored by projects.html §2. Gallery alt
