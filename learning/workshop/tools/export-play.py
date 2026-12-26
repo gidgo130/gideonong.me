@@ -64,6 +64,19 @@ SLASH_FIX = (
     '    </script>\n'
 )
 
+ICON = (
+    '    <link rel="icon" href="../../../../assets/glogo.ico" type="image/x-icon">\n'
+    '    <script>\n'
+    '      /* marimo swaps the tab icon for its own run states; keep the site\'s. */\n'
+    '      (function () {\n'
+    '        var link = document.querySelector(\'link[rel="icon"]\'), href = link.getAttribute("href");\n'
+    '        new MutationObserver(function () {\n'
+    '          if (link.getAttribute("href") !== href) link.setAttribute("href", href);\n'
+    '        }).observe(link, { attributes: true, attributeFilter: ["href"] });\n'
+    '      })();\n'
+    '    </script>\n'
+)
+
 
 def tweak_head(html: str, slug: str, title: str) -> str:
     """noindex, the link-preview tags and the slash fix after <meta charset>, plus tab icon, title and description.
@@ -75,7 +88,8 @@ def tweak_head(html: str, slug: str, title: str) -> str:
     if n != 1:
         raise SystemExit("could not find <meta charset> in index.html; marimo's template changed")
     # The site's own tab icon in place of marimo's, and no home-screen icon (the other pages have none).
-    html, n = re.subn(r'<link rel="icon"[^>]*>', '<link rel="icon" href="../../../../assets/glogo.ico" type="image/x-icon">', html)
+    html = html.replace(ICON[ICON.index("    <script>"):], "", 1)
+    html, n = re.subn(r'[ \t]*<link rel="icon"[^>]*>\n', lambda m: ICON, html)
     if n != 1:
         raise SystemExit(f"expected exactly one tab icon in index.html, found {n}; marimo's template changed")
     html = re.sub(r'[ \t]*<link rel="apple-touch-icon"[^>]*>\n', "", html)

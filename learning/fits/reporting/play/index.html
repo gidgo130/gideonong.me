@@ -27,6 +27,15 @@
       })();
     </script>
     <link rel="icon" href="../../../../assets/glogo.ico" type="image/x-icon">
+    <script>
+      /* marimo swaps the tab icon for its own run states; keep the site's. */
+      (function () {
+        var link = document.querySelector('link[rel="icon"]'), href = link.getAttribute("href");
+        new MutationObserver(function () {
+          if (link.getAttribute("href") !== href) link.setAttribute("href", href);
+        }).observe(link, { attributes: true, attributeFilter: ["href"] });
+      })();
+    </script>
     <!-- Preload is necessary because we show these images when we disconnect from the server,
     but at that point we cannot load these images from the server -->
     <link rel="preload" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@marimo-team/frontend@0.25.0/dist/assets/gradient-yHQUC_QB.png" as="image" />
