@@ -1,4 +1,4 @@
-"""copy-deck.py — copy a rendered Quarto deck into its module folder with the site's two fixes.
+"""copy-deck.py — copy a rendered Quarto deck into its module folder with the site's three fixes.
 
     $py learning/workshop/tools/copy-deck.py <slug>            slides.html
     $py learning/workshop/tools/copy-deck.py <slug> --es       slides.es.html
@@ -12,7 +12,8 @@ Fixes, in order:
      interactive's controls from screen readers);
   2. move <meta charset="utf-8"> and the include-in-header block (noindex, Open Graph, Twitter) to
      the top of <head>. Quarto appends that block after its embedded CSS, about 3.6 MB into the
-     file, where link-preview scrapers that read only the first kilobytes never see it.
+     file, where link-preview scrapers that read only the first kilobytes never see it;
+  3. add the series' tab icon (learning/assets/icon-fits.svg) after that block.
 Writes UTF-8 without a byte-order mark and keeps the source's line endings (the renders are CRLF).
 Dev-only; `$py` is %LOCALAPPDATA%\\Python\\pythoncore-3.14-64\\python.exe on this machine.
 """
@@ -22,6 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 BLOCK = re.compile(r'(?:[ \t]*<meta name="robots" content="noindex">\r?\n)(?:[ \t]*<meta (?:property|name)="(?:og:|twitter:)[^"]*" content="[^"]*">\r?\n)+')
+ICON = '<link rel="icon" href="../../assets/icon-fits.svg" type="image/svg+xml">'
 CHARSET = re.compile(r'[ \t]*<meta charset="utf-8">\r?\n')
 
 
@@ -33,6 +35,7 @@ def fix(text: str) -> str:
         raise SystemExit(f"expected exactly one noindex + OG block, found {len(blocks)}")
     block = blocks[0]
     text = text.replace(block, "", 1)
+    text = text.replace(ICON + nl, "", 1)       # an --in-place run: put back below
     charsets = CHARSET.findall(text)
     if not charsets:
         raise SystemExit("no <meta charset=\"utf-8\"> line")
@@ -41,8 +44,8 @@ def fix(text: str) -> str:
     if head < 0 or head > 500:          # the document's own <head>; Quarto's templates hold more, later
         raise SystemExit("no <head> near the top of the document")
     lines = [ln.strip() for ln in block.splitlines() if ln.strip()]
-    top = "<head>" + nl + '<meta charset="utf-8">' + nl + nl.join(lines) + nl
-    return text[:head] + top + text[head + len("<head>"):]
+    top = "<head>" + nl + '<meta charset="utf-8">' + nl + nl.join(lines) + nl + ICON + nl
+    return text[:head] + top + nl + text[head + len("<head>"):].lstrip("\r\n")
 
 
 def one(slug: str, es: bool, in_place: bool) -> None:

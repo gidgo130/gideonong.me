@@ -143,7 +143,8 @@ assets/videos/      Project video clips
 learning/           UNLISTED Learning section (own design, noindex) — see /learning below and
                     learning/README.md. No link from the site since 2026-09-29 (its About →
                     Interesting sites entry was replaced); reached by URL and shared cards.
-learning/assets/    Shared CSS/JS for /learning (learning.css, learning.js, learning-i18n.js,
+learning/assets/    Tab icons (icon.svg = the hub, icon-<series>.svg; the main site keeps glogo.ico) and
+                    shared CSS/JS for /learning (learning.css, learning.js, learning-i18n.js,
                     strings-common.js, modules.js, reflections.js, marginalia.js, feedback.js, view-settings.js), vendor/katex/ (self-hosted
                     KaTeX, pinned, with its LICENSE) and og/ (link-preview cards, generated)
 learning/learning-plan.md  Roadmap, status and decisions for /learning (dev-only, not deployed)

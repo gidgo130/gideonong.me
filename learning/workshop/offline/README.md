@@ -48,7 +48,7 @@ Git-tracked and new-but-not-ignored files under learning/ (`git ls-files --cache
 --exclude-standard`), so the gitignored papers can't slip in, minus `$Exclude` in build.ps1:
 workshop/, `*.md`, `*.pdf`, `assets/og/` (link-preview cards) and `fits/*/play/` (the marimo
 notebooks need HTTP and a CDN; the pages already hide that link from disk). Plus, from the repo
-root: the favicon `assets/glogo.ico` (every page links `../assets/glogo.ico`), `LICENSE` and
+root: the shortcut and installer icon `assets/glogo.ico` (the pages' own tab icons are `learning/assets/icon*.svg`), `LICENSE` and
 `LICENSE-CONTENT` (as .txt), and a NOTICE.txt written by build.ps1 that says what each license
 covers (keep it in step with README.md → Licensing). The Reflections section
 (`learning/reflections/`, `assets/reflections.js`, `assets/vendor/`) is excluded too: the app is

@@ -208,7 +208,7 @@ name and the feedback label. In this order:
    index and each page (a `chart` function when there is no workshop figure), run for each name;
    every page carries the full OG block with its absolute og:url.
 9. **Plumbing on every page**: noindex, the trailing-slash script, the viewing-settings snippet,
-   the favicon, relative links only, the series bar (gideonong.me / Learning / <Series> / …), the
+   the series' own tab icon in its colors (`learning/assets/icon-<series>.svg`; the hub has `icon.svg`), relative links only, the series bar (gideonong.me / Learning / <Series> / …), the
    footer with `.fb-slot` and `assets/feedback.js` last (strings-common.js before it on
    English-only pages), a license line if the content needs one.
 10. **Docs**: a `learning/<series>/README.md` (the series' rules, its "Adding a <page>" steps and

@@ -65,7 +65,7 @@ SLASH_FIX = (
 )
 
 ICON = (
-    '    <link rel="icon" href="../../../../assets/glogo.ico" type="image/x-icon">\n'
+    '    <link rel="icon" href="../../../assets/icon-fits.svg" type="image/svg+xml">\n'
     '    <script>\n'
     '      /* marimo swaps the tab icon for its own run states; keep the site\'s. */\n'
     '      (function () {\n'
