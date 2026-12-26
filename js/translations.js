@@ -27,6 +27,12 @@ const translations = {
     titleProjects: "Projects — Gideon A. Ong",
     titleExperience: "Experience — Gideon A. Ong",
     titleAbout: "About — Gideon A. Ong",
+    titleNotFound: "Page not found — Gideon A. Ong",
+
+    // 404.html
+    notFoundHeading: "Page not found",
+    notFoundText: "There's no page at this address. The link may have a typo, or the page may have moved.",
+    notFoundHome: "Go to the home page",
 
     // "Under development" banner
     banner: "This site is under development.",
@@ -373,6 +379,12 @@ const translations = {
     titleProjects: "Proyectos — Gideon A. Ong",
     titleExperience: "Experiencia — Gideon A. Ong",
     titleAbout: "Sobre mí — Gideon A. Ong",
+    titleNotFound: "Página no encontrada — Gideon A. Ong",
+
+    // 404.html
+    notFoundHeading: "Página no encontrada",
+    notFoundText: "No hay ninguna página en esta dirección. Puede que el enlace tenga un error o que la página se haya movido.",
+    notFoundHome: "Ir al inicio",
 
     // "Under development" banner
     banner: "Este sitio está en desarrollo.",

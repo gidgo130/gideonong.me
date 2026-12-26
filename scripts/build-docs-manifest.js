@@ -116,13 +116,14 @@ if (prev === next) {
   fs.writeFileSync(OUT, next, "utf8");
   console.log("docs manifest: wrote js/docs-data.js");
 }
+// 404.html is served at any depth, so its links are root-absolute ("/").
 // Fallback hrefs: only the href value changes; line endings and the rest of the file stay.
 function updateFallbacks() {
   const pages = [];
   ["", "projects/"].forEach((dir) => {
     let names = [];
     try { names = fs.readdirSync(path.join(ROOT, dir)); } catch (e) { return; }
-    names.filter((n) => n.endsWith(".html")).sort().forEach((n) => pages.push([dir + n, dir ? "../" : ""]));
+    names.filter((n) => n.endsWith(".html")).sort().forEach((n) => pages.push([dir + n, dir ? "../" : n === "404.html" ? "/" : ""]));
   });
   pages.forEach(([rel, up]) => {
     const abs = path.join(ROOT, rel);

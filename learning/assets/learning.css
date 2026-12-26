@@ -335,7 +335,7 @@ body.hub { padding: 0; }
 .hub [hidden] { display: none !important; }   /* .series / .hub-band set display; hidden must win */
 
 .hub-frame {
-  --paper: #fafaf8; --ink: #1a1a17; --muted: #6b6963; --rule: #ddd5c8; --accent: #6b4f1a;
+  --paper: #fafaf8; --ink: #1a1a17; --muted: #65635d; --rule: #ddd5c8; --accent: #6b4f1a;
   --nav-bg: #ffffff; --footer-bg: #1a1510; --footer-text: #d4c9bb; --footer-accent: #d4a060;
   --font-display: "Lora", Georgia, "Times New Roman", serif;
   --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;

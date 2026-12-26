@@ -3,7 +3,7 @@
 ## What this project is
 Personal portfolio and career site for Gideon A. Ong, a Mechanical Engineering student at the University of Tulsa in the International Engineering and Language Program (5-year).
 Degrees: the full list is on the published transcript. Site copy intentionally names only a subset
-(mechanical engineering and Spanish, minoring in math and economics). That's Gideon's choice, so the
+(mechanical engineering and Spanish, dabbling in math and economics). That's Gideon's choice, so the
 degrees don't distract. Don't flag it or "fix" it.
 Audience: engineering recruiters and hiring managers.
 Domain: gideonong.me. See plan.md for the development roadmap.
@@ -22,9 +22,12 @@ Reflections and Marginalia pages render math with a self-hosted, pinned KaTeX
 
 ## File structure
 index.html          Home page
-about.html          About / education / skills / honors / languages
+about.html          Who am I?, books and FAQ (both hidden), AI statement, viewing settings, interesting sites
 experience.html     Work experience and research roles
 projects.html       Technical projects with photos, tags, descriptions
+404.html            Not-found page. Vercel serves it at any depth, so every local path in it starts
+                    with "/" (body data-root="/")
+vercel.json         Clean URLs and two trailing-slash redirects (see Clean URLs)
 projects/<slug>.html  One tiny shell per project sub-page (body data-slug + data-root="../")
 css/style.css       All styles (single file, organized by section)
 js/chips.js         The one phrase auto-linker (IEL, Zohaib Sheikh, …) — see Phrase chips
@@ -290,7 +293,7 @@ Contents: resume download button (bronze/accent border), contact links, copyrigh
 - This is dev-side tooling, not a site build step: the site still deploys as plain
   static files, and js/docs-data.js is committed like any other file.
 - Dev files are excluded from deploys by .vercelignore (*.md, LICENSE*, scripts/, .githooks/,
-  .gitattributes, references/, staging/, learning/workshop/). Add any new dev-only path there.
+  .gitattributes, references/, staging/, private/, learning/workshop/, .env*, .vercel/). Add any new dev-only path there.
 - about.html's resume → CV + transcript morph (js/about.js), by what the manifest holds:
   both CV and transcript → resume morphs into CV + Transcript; exactly one → resume morphs
   into Resume + that document (a clone of the resume button fills the top slot); neither →
@@ -321,10 +324,8 @@ og:title (main pages: the <title>; sub-pages: proj<Slug>Title), og:description (
 description; sub-pages: proj<Slug>Desc), og:url, og:image + width/height/alt,
 twitter:card summary_large_image. js/project-page.js rewrites <title> / description at
 runtime but never the og tags.
-- og:url is absolute and uses the `.html` form (https://gideonong.me/about.html,
-  https://gideonong.me/projects/g-view.html); home is https://gideonong.me/. There are no
-  clean URLs yet (no vercel.json, `/about` is a 404). A switch is planned (plan.md, Phase 3);
-  when it happens, every og:url changes with it.
+- og:url is absolute and uses the clean form, without `.html` (https://gideonong.me/about,
+  https://gideonong.me/projects/g-view); home is https://gideonong.me/. 404.html has no tags.
 - Cards: 1200×630, under 300 KB, in assets/images/og/ with stable names (the tags point at
   them by absolute URL): home / about / experience / projects .jpg, and `<slug>.jpg|png` for
   a sub-page. All are made by scripts/make-og-cards.py (one CARDS table; Lora + DM Sans
@@ -347,6 +348,13 @@ runtime but never the og tags.
 - After changing a card or a tag: deploy, then run the URL through LinkedIn Post Inspector
   (https://www.linkedin.com/post-inspector/) so LinkedIn drops its cached preview.
 - /learning has its own cards and tags (see /learning below); this section doesn't cover it.
+
+### Clean URLs (vercel.json, 2026-12-26)
+- `cleanUrls` serves /about and /projects/g-view, and redirects the `.html` forms there (308).
+- Never set `trailingSlash`: false loops with /learning's head script, and true breaks the main
+  pages' relative paths. The two redirects drop the slash on main pages and project sub-pages.
+- A new main page's name goes in the first redirect. No `.html` in any redirect.
+- Links inside pages (and `subpageUrl`) stay `.html`, so Live Server works.
 
 ### Responsive pictures (2026-12-24)
 - After adding, replacing or renaming a picture in assets/images/ (by hand or in the editor), run

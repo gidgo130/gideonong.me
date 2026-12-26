@@ -2797,3 +2797,7 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
     font-size: 16.5px;
   }
 }
+
+/* Short pages (404.html): keep the footer at the bottom of the window */
+.short-page { display: flex; flex-direction: column; }
+.short-page .site-footer { margin-top: auto; }

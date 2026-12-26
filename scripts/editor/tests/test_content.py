@@ -335,7 +335,7 @@ class RenameTests(unittest.TestCase):
             card = bytes(range(256)) * 4  # binary: must move byte for byte
             (og / "pump-cylinder-failure.jpg").write_bytes(card)
             shell_before = (t.root / "projects/pump-cylinder-failure.html").read_bytes()
-            self.assertIn(b"https://gideonong.me/projects/pump-cylinder-failure.html", shell_before)
+            self.assertIn(b'content="https://gideonong.me/projects/pump-cylinder-failure">', shell_before)
             c = make(t).content
             s = c.rename_entry("projects", "pump-cylinder-failure", "pump-fix")
             self.assertIn(["assets/images/og/pump-cylinder-failure.jpg", "assets/images/og/pump-fix.jpg"], s["files"])
@@ -344,7 +344,7 @@ class RenameTests(unittest.TestCase):
             res = c.save()
             self.assertTrue(res["ok"], res)
             shell = (t.root / "projects/pump-fix.html").read_text(encoding="utf-8")
-            self.assertIn('<meta property="og:url" content="https://gideonong.me/projects/pump-fix.html">', shell)
+            self.assertIn('<meta property="og:url" content="https://gideonong.me/projects/pump-fix">', shell)
             self.assertIn('<meta property="og:image" content="https://gideonong.me/assets/images/og/pump-fix.jpg">', shell)
             self.assertNotIn("pump-cylinder-failure", shell)
             self.assertEqual((og / "pump-fix.jpg").read_bytes(), card)

@@ -708,34 +708,25 @@ Features:
   Phase 3a: TF-IDF + cosine similarity in vanilla JS — replaces the body of
   `searchEntries(query, entries)` in `js/projects.js` only. No markup or caller changes.
   Phase 3b (optional upgrade): Transformers.js in-browser embeddings (more semantic)
-- [ ] Clean URLs (`/about`, `/projects/g-view`) — soon; Live Server must keep working.
-  Today there is no vercel.json, so only the `.html` form works (`/about` is a 404; checked
-  2026-09-29). Candidate routes, decision pending:
-  (a) `vercel.json { "cleanUrls": true }`, links left as `.html` — Live Server untouched,
-      but every click in production takes a 308 redirect to the clean form;
-  (b) the same plus links rewritten to the clean form — plain Live Server can't serve
-      `/about`, so local preview needs a small server that emulates cleanUrls;
-  (c) folder-per-page (`about/index.html` → `/about/`) — works in Live Server and on Vercel
-      with no config, but every page's relative paths and `data-root` change.
-  Any route must also update: og:url in all 7 heads (CLAUDE.md → Link previews),
-  `subpageUrl` in js/projects-data.js and the dev-check probes, the editor's
-  `"/projects/<slug>.html"` convention (create_shell / rename_entry in
-  scripts/editor/core/site/service.py, and datacheck.py), CLAUDE.md, and a LinkedIn Post
-  Inspector re-scrape of every shared link. Check /learning's folder URLs and its
-  trailing-slash script under the chosen route before deploying.
-  **2026-09-30 proposal (Gideon, not decided):** portfolio at `/portfolio`, and a new unlisted `/toc`
-  page (an Atomic-Rockets-style table of contents linking the sub-pages, /learning, unlisted
-  projects and interesting sites). Working shape:
-  - Route (a) + `vercel.json` `redirects` `/ → /portfolio` (temporary 307, so `/` can be repointed
-    later; browsers cache 308s) and `rewrites` `/portfolio → /index.html`, so index.html stays at
-    the root for Live Server. `toc.html` then serves at `/toc`. Test the file on a Vercel preview
-    deploy or with `vercel dev` before merging.
-  - Clean links on Live Server: `liveServer.settings.file` (in .vscode/settings.json) serves one
-    file for every missing path. Point it at a small `dev-router.html` that redirects `/about` →
-    `/about.html` and `/portfolio` → `/index.html`, and shows a 404 message otherwise.
-  - Caveat: missing files then answer 200, so the localhost dev-check HEAD probes must recognize
-    the router page.
-  - Add the router to .vercelignore.
+- [ ] Clean URLs (`/about`, `/projects/g-view`): **built 2026-12-26 (branch clean-urls), pending the
+  preview check.** vercel.json has `cleanUrls` plus two trailing-slash redirects; 404.html is new;
+  og:url uses the clean form. Links inside pages and `subpageUrl` stay `.html`, so Live Server works
+  and a click in production takes one 308. Rules: CLAUDE.md → Clean URLs.
+  - [ ] On the Vercel preview: `/about`, `/about/` and `/about.html` all end at `/about`; the same for
+    `/projects` and `/projects/g-view`; `/x/y/z` shows the 404 page with status 404; `/learning`,
+    a module, its slides and its play page work with and without the trailing slash.
+  - [ ] After the merge: LinkedIn Post Inspector on every shared link.
+- [ ] `/portfolio` + `/toc` (Gideon's proposal, 2026-09-30; later, separate from clean URLs). Waits until
+  `/toc` exists: a new unlisted page, an Atomic-Rockets-style table of contents linking the sub-pages,
+  /learning, unlisted projects and interesting sites (`toc.html` serves at `/toc`).
+  - vercel.json: `redirects` `/ → /portfolio` (temporary 307, so `/` can be repointed later; browsers
+    cache 308s) and `rewrites` `/portfolio → /`. The rewrite must point to `/`, not `/index.html`.
+    index.html stays at the root for Live Server. Test on a preview deploy before merging.
+  - Optional, clean links on Live Server: `liveServer.settings.file` (in .vscode/settings.json) serves
+    one file for every missing path. Point it at a small `dev-router.html` that redirects `/about` →
+    `/about.html` and `/portfolio` → `/index.html`, and shows a 404 message otherwise. Missing files
+    then answer 200, so the localhost dev-check HEAD probes must recognize the router page. Add the
+    router to .vercelignore.
 - [X] Analytics, hosted: **shipped 2026-09-30.** Vercel Web Analytics + GoatCounter
   (gideonong.goatcounter.com), both loaded by js/analytics.js, cookieless and skipped on dev hosts.
   GoatCounter records click events: doc-<type>-<lang>, email, out-<host>, lang-<en|es>.

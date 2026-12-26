@@ -45,9 +45,8 @@ Audience: engineering students with no statistics background, some Excel/MATLAB.
   plan.md keeps only a pointer section
 - [X] Fable review (2026-09-28): 15 findings; wording, readouts, script t-value, favicon,
   seed generator, histogram range, aria-label strings and heading levels fixed the same day
-- [ ] Decide: `vercel.json` with `"trailingSlash": true` (Fable #14) so `/learning` redirects
-  before the page loads, instead of the in-page fix that logs a few 404s first. Affects the
-  whole site, so it's Gideon's call; the current behavior works.
+- [X] Decided 2026-12-26: no `trailingSlash` in `vercel.json` (Fable #14). `true` breaks the main
+  pages' relative paths and `false` loops with this section's head script, so the in-page fix stays.
 - [X] Gideon: Live Server check → push to a branch → Vercel preview → check `/learning` with
   and without the trailing slash → Fable review (prompt in learning/README.md) → merge
 - [X] Old workshop prototype `module3_invisible_bias` gone (the workshop moved into

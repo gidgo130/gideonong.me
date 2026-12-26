@@ -466,7 +466,8 @@ class ContentService:
             return (self.repo_root / old_rel).read_bytes()
         text = (self.repo_root / old_rel).read_text(encoding="utf-8")
         old_slug = Path(old_rel).stem
-        text = text.replace(f'/projects/{old_slug}.html">', f'/projects/{new_slug}.html">')  # og:url
+        for ext in ("", ".html"):  # og:url: the clean form, or the older .html one
+            text = text.replace(f'/projects/{old_slug}{ext}">', f'/projects/{new_slug}{ext}">')
         text = text.replace(f"{OG_DIR}{old_slug}.", f"{OG_DIR}{new_slug}.")  # og:image and its comment
         return re.sub(r'data-slug="[^"]*"', f'data-slug="{new_slug}"', text, count=1).encode("utf-8")
 
