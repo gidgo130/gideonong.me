@@ -942,6 +942,12 @@ html[lang="es"] .about-identifiers [data-lang-variant="es"]{ display:block; }
 }
 .btn-resume-group .btn-resume{ text-align:center; }
 
+/* Tablets: the column is narrow, and about.js sizes the box for one-line buttons.
+   "Descargar Historial Académico" must not wrap, or the CV button rises into the portrait. */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .about-buttons .btn-resume{ padding-inline:8px; font-size:16px; }
+}
+
 /* the deforming loop (radial-fan starburst), injected by about.js: two visible
    lobes (.morph-lobe) plus an invisible fat-stroked "hit" twin over each
    (.morph-hit — stroke width set inline from HIT_PAD in about.js). The svg
