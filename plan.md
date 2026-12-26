@@ -708,11 +708,12 @@ Features:
   Phase 3a: TF-IDF + cosine similarity in vanilla JS — replaces the body of
   `searchEntries(query, entries)` in `js/projects.js` only. No markup or caller changes.
   Phase 3b (optional upgrade): Transformers.js in-browser embeddings (more semantic)
-- [ ] Clean URLs (`/about`, `/projects/g-view`): **built 2026-12-26 (branch clean-urls), pending the
-  preview check.** vercel.json has `cleanUrls` plus two trailing-slash redirects; 404.html is new;
+- [X] Clean URLs (`/about`, `/projects/g-view`): **live 2026-12-26; preview and live site checked.**
+  Page counts in GoatCounter and Vercel Analytics move from `/about.html` to `/about` (and so on) from
+  this date; daily totals don't change. vercel.json has `cleanUrls` plus two trailing-slash redirects; 404.html is new;
   og:url uses the clean form. Links inside pages and `subpageUrl` stay `.html`, so Live Server works
   and a click in production takes one 308. Rules: CLAUDE.md → Clean URLs.
-  - [ ] On the Vercel preview: `/about`, `/about/` and `/about.html` all end at `/about`; the same for
+  - [X] On the Vercel preview: `/about`, `/about/` and `/about.html` all end at `/about`; the same for
     `/projects` and `/projects/g-view`; `/x/y/z` shows the 404 page with status 404; `/learning`,
     a module, its slides and its play page work with and without the trailing slash.
   - [ ] After the merge: LinkedIn Post Inspector on every shared link.
