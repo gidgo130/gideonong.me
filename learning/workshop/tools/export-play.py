@@ -66,7 +66,7 @@ SLASH_FIX = (
 
 
 def tweak_head(html: str, slug: str, title: str) -> str:
-    """noindex, the link-preview tags and the slash fix after <meta charset>, plus title and description.
+    """noindex, the link-preview tags and the slash fix after <meta charset>, plus tab icon, title and description.
     Idempotent: a page that already carries them (a --patch run) gets them replaced."""
     html = re.sub(r"[ \t]*<!-- /learning is unlisted on purpose[^\n]*\n[ \t]*<meta name=\"robots\" content=\"noindex\">\n", "", html, count=1)
     html = re.sub(re.escape(OG_START) + r"[\s\S]*?" + re.escape(OG_END), "", html, count=1)
@@ -74,6 +74,11 @@ def tweak_head(html: str, slug: str, title: str) -> str:
     html, n = re.subn(r'(\s*<meta charset="utf-8" />\n)', lambda m: m.group(1) + NOINDEX + og_block(slug, title) + SLASH_FIX, html, count=1)
     if n != 1:
         raise SystemExit("could not find <meta charset> in index.html; marimo's template changed")
+    # The site's own tab icon in place of marimo's, and no home-screen icon (the other pages have none).
+    html, n = re.subn(r'<link rel="icon"[^>]*>', '<link rel="icon" href="../../../../assets/glogo.ico" type="image/x-icon">', html)
+    if n != 1:
+        raise SystemExit(f"expected exactly one tab icon in index.html, found {n}; marimo's template changed")
+    html = re.sub(r'[ \t]*<link rel="apple-touch-icon"[^>]*>\n', "", html)
     html = re.sub(r"<title>.*?</title>", f"<title>{title}</title>", html, count=1)
     html = re.sub(r'<meta name="description" content="[^"]*" />', f'<meta name="description" content="{DESCRIPTION}" />', html, count=1)
     return html
@@ -88,7 +93,7 @@ def patch(slug: str) -> int:
     title = re.search(r'app_title="([^"]+)"', notebook.read_text(encoding="utf-8"))
     title = title.group(1) if title else f"{slug} · play with the code"
     page.write_text(tweak_head(page.read_text(encoding="utf-8"), slug, title), encoding="utf-8", newline="\n")
-    print(f"Patched {page.relative_to(ROOT)}: noindex, link-preview tags, slash fix, title, description")
+    print(f"Patched {page.relative_to(ROOT)}: noindex, link-preview tags, slash fix, tab icon, title, description")
     return 0
 
 
