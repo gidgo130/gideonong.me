@@ -3,7 +3,7 @@
 // the pre-commit hook (.githooks/pre-commit); run the script by hand to preview.
 // null = no file for that slot. js/main.js reads this for [data-doc-link] buttons.
 const DOCS = {
-  cv: { en: "assets/pdfs/cv/en Gideon Ong CV 20261125.pdf", es: "assets/pdfs/cv/es Gideon Ong CV 20261125.pdf" },
-  resume: { en: "assets/pdfs/resume/en Gideon Ong Resume 20261125.pdf", es: "assets/pdfs/resume/es Gideon Ong Resume 20261125.pdf" },
-  transcript: { en: "assets/pdfs/transcript/en Gideon Ong Transcript 20260914.pdf", es: "assets/pdfs/transcript/es Gideon Ong Transcript 20260914.pdf" }
+  cv: { en: "assets/pdfs/cv/en Gideon Ong CV 20261225.pdf", es: "assets/pdfs/cv/es Gideon Ong CV 20261225.pdf" },
+  resume: { en: "assets/pdfs/resume/en Gideon Ong Resume 20261225.pdf", es: "assets/pdfs/resume/es Gideon Ong Resume 20261225.pdf" },
+  transcript: { en: "assets/pdfs/transcript/en Gideon Ong Transcript 20261223.pdf", es: "assets/pdfs/transcript/es Gideon Ong Transcript 20261223.pdf" }
 };
